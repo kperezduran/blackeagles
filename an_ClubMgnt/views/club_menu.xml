@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <menuitem name="Club" id="club_main" groups="base.group_user" sequence="2"/>
+        <menuitem name="Club" id="club_club" parent="club_main" groups="base.group_user" sequence="10"/>
+        <menuitem name="Equipe" id="club_team" parent="club_main" groups="base.group_user" sequence="1"/>
+        <menuitem name="Salle" id="club_room" parent="club_main" groups="base.group_user" sequence="1"/>
+        <menuitem name="Equipes" id="club_teams" action="action_club_team_form" parent="club_team" groups="base.group_user" sequence="0"/>
+        <menuitem name="Programmes" id="club_team_events" action="action_club_team_event_form" parent="club_team" groups="base.group_user" sequence="1"/>
+        <menuitem name="Adhérents" id="club_members" action="action_club_member_form" parent="club_main" groups="base.group_user" sequence="1"/>
+        <menuitem name="Salles" id="club_rooms" action="action_club_training_room_form" parent="club_room" groups="base.group_user" sequence="3"/>
+        <menuitem name="Calendrier salle" id="club_rooms_event" action="action_club_training_event_form" parent="club_room" groups="base.group_user" sequence="4"/>
+
+
+        <menuitem name="Configuration" id="club_configuration" parent="club_main" groups="base.group_user" sequence="4"/>
+        <menuitem name="Equipes Adverse" id="club_teams_ennemy" action="action_club_team_ennemy_form" parent="club_configuration" groups="base.group_user" sequence="0"/>
+        <menuitem name="Club" id="club_clubs" action="action_club_club_form" parent="club_configuration" groups="base.group_user" sequence="0"/>
+        <menuitem name="Programmes" id="club_events" action="action_club_event_form" parent="club_configuration" groups="base.group_user" sequence="0"/>
+        <menuitem name="Inscriptions" id="club_event_registrations" action="action_club_inscription_form" parent="club_configuration" groups="base.group_user" sequence="0"/>
+
+
+
+</odoo>

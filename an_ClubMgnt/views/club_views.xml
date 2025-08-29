@@ -1,0 +1,573 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!--        EQUIPES      -->
+        <record id="view_club_team_form" model="ir.ui.view">
+            <field name="name">club.team</field>
+            <field name="model">club.team</field>
+            <field name="arch" type="xml">
+                <form string="Team">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_open_coordonnees_views"
+                                    string="Coordonnées"
+                                    type="object"
+                                    icon="fa-group icon">
+                            </button>
+                            <button name="action_open_training_views"
+                                    string="Entrainement"
+                                    type="object"
+                                    icon="fa-calendar icon">
+                            </button>
+                            <button name="action_open_programmations_views"
+                                    string="Programmation"
+                                    type="object"
+                                    icon="fa-calendar icon">
+                            </button>
+                            <button name="action_create_programmation_views"
+                                    string="Créer un programme"
+                                    type="object"
+                                    icon="fa-plus icon">
+                            </button>
+                        </div>
+                        <field name="image_club" widget='image' class="oe_avatar"
+                               options='{"preview_image": "image_club"}'/>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="icon_club" widget="image" class="float-left oe_avatar"/>
+                                <field name="club_id" options="{'no_create_edit': True,'no_create': True}"
+                                       invisible="1"/>
+                                <field name="division"/>
+                                <field name="team_type" invisible="1"/>
+                                <field name="member_ids" widget="many2many_tags"
+                                       domain="[('member_type','=', 'member')]"
+                                       context="{'default_team_id': id, 'default_member_type': 'member'}"/>
+                                <field name="trainer_ids" widget="many2many_tags"
+                                       domain="[('member_type','=', 'trainer')]"
+                                       context="{'default_team_id': id, 'default_member_type': 'trainer'}"/>
+                                <field name="staff_ids" widget="many2many_tags" domain="[('member_type','=', 'staff')]"
+                                       context="{'default_team_id': id, 'default_member_type': 'staff'}"/>
+                                <field name="sex"/>
+                                <field name="pays" invisible="1"/>
+                            </group>
+                        </group>
+                    </sheet>
+
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_club_team_list" model="ir.ui.view">
+            <field name="name">club.team</field>
+            <field name="model">club.team</field>
+            <field name="arch" type="xml">
+                <tree string="Team">
+                    <field name="name"/>
+                    <field name="member_ids" widget="many2many_tags"/>
+                    <field name="trainer_ids" widget="many2many_tags"/>
+                    <field name="staff_ids" widget="many2many_tags"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_club_team_search" model="ir.ui.view">
+            <field name="name">club.team</field>
+            <field name="model">club.team</field>
+            <field name="arch" type="xml">
+                <search string="Team">
+                    <field name="name" filter_domain="[('name','ilike',self)]"/>
+                    <filter string="Club" name="club" domain="[('team_type', '=', 'club')]"/>
+                    <filter string="Adverse" name="adverse" domain="[('team_type', '=', 'adverse')]"/>
+                </search>
+            </field>
+        </record>
+
+
+        <record id="action_club_team_form" model="ir.actions.act_window">
+            <field name="name">Équipes</field>
+            <field name="res_model">club.team</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_club_team_search"/>
+            <field name="view_id" ref="view_club_team_list"/>
+            <field name="context" eval="{'search_default_club': 1, 'default_team_type': 'club'}"/>
+            <field name="domain">[('team_type', '=', 'club')]</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Ajouter une équipe
+                </p>
+            </field>
+        </record>
+
+
+        <record id="action_club_team_ennemy_form" model="ir.actions.act_window">
+            <field name="name">Équipes Adverses</field>
+            <field name="res_model">club.team</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_club_team_search"/>
+            <field name="view_id" ref="view_club_team_list"/>
+            <field name="context" eval="{'search_default_adverse': 1, 'default_team_type': 'adverse'}"/>
+            <field name="domain">[('team_type', '=', 'adverse')]</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Ajouter une équipe
+                </p>
+            </field>
+        </record>
+
+        <!--        CLUB      -->
+        <record id="view_club_club_form" model="ir.ui.view">
+            <field name="name">club.club</field>
+            <field name="model">club.club</field>
+            <field name="arch" type="xml">
+                <form string="Club">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+
+                        </div>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="team_ids" widget="many2many_tags" domain="[('club_id','in', id)]"
+                                       context="{'default_club_id': id}"/>
+                                <field name="member_ids" widget="many2many_tags" readonly="1"/>
+                                <field name="street" class="club_street"/>
+                                <field name="street_number" class="club_street_number"/>
+                                <field name="zipcode" class="club_zipcode"/>
+                                <field name="city" class="club_city"/>
+                                <field name="pays" invisible="1"/>
+                            </group>
+                        </group>
+                    </sheet>
+
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_club_club_list" model="ir.ui.view">
+            <field name="name">club.club</field>
+            <field name="model">club.club</field>
+            <field name="arch" type="xml">
+                <tree string="Club">
+                    <field name="name"/>
+                    <field name="member_ids" widget="many2many_tags"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_club_club_search" model="ir.ui.view">
+            <field name="name">club.club</field>
+            <field name="model">club.club</field>
+            <field name="arch" type="xml">
+                <search string="Club">
+                    <field name="name" filter_domain="[('name','ilike',self)]"/>
+                </search>
+            </field>
+        </record>
+
+
+        <record id="action_club_club_form" model="ir.actions.act_window">
+            <field name="name">Clubs</field>
+            <field name="res_model">club.club</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_club_club_search"/>
+            <field name="view_id" ref="view_club_club_list"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Ajouter un club
+                </p>
+            </field>
+        </record>
+
+        <!--        EQUIPES EVENT     -->
+        <record id="view_club_team_event_form" model="ir.ui.view">
+            <field name="name">club.team_event</field>
+            <field name="model">club.team_event</field>
+            <field name="arch" type="xml">
+                <form string="Team Event">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="send_convocation"
+                                    string="Envoyer convocation"
+                                    type="object"
+                                    icon="fa-envelope icon">
+                            </button>
+                            <button name="send_reminder"
+                                    string="Envoyer rappels"
+                                    type="object"
+                                    icon="fa-envelope icon">
+                            </button>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="event_type"/>
+                                <field name="team_id" options="{'no_create_edit': True,'no_create': True}"/>
+                                <field name="location_type"/>
+                                <field name="location_rdv"/>
+                                <field name="location_hours" widget="float_time"/>
+                                <field name="street" class="club_street"/>
+                                <field name="street_number" class="club_street_number"/>
+                                <field name="zipcode" class="club_zipcode"/>
+                                <field name="city" class="club_city"/>
+                                <field name="pays" invisible="1"/>
+                                <field name="convo_automatic"/>
+                                <field name="member_ids" widget="many2many_tags"
+                                       domain="[('team_ids','in', (team_id))]"/>
+                                <field name="member_present_ids" widget="many2many_tags"
+                                       domain="[('team_ids','in', (team_id))]"/>
+                                <field name="day_week"/>
+                                <field name="date"/>
+                                <field name="hours_date"/>
+                                <field name="time_from" widget="float_time"/>
+                                <field name="time_to" widget="float_time"/>
+                            </group>
+                            <group>
+                                <field name="adversary"/>
+                                <field name="score"/>
+                                <field name="division"/>
+                                <field name="nr_day"/>
+                                <field name="nr_turn"/>
+                                <field name="nr_meet"/>
+                                <field name="informations_extra"/>
+                            </group>
+                        </group>
+                    </sheet>
+
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_club_team_event_list" model="ir.ui.view">
+            <field name="name">club.team_event</field>
+            <field name="model">club.team_event</field>
+            <field name="arch" type="xml">
+                <tree string="Team Event">
+                    <field name="name"/>
+                    <field name="event_type"/>
+                    <field name="team_id"/>
+                    <field name="day_week"/>
+                    <field name="date"/>
+                    <field name="hours_date" invisible="1"/>
+                    <field name="time_from" widget="float_time"/>
+                    <field name="time_to" widget="float_time"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_club_team_event_search" model="ir.ui.view">
+            <field name="name">club.team_event</field>
+            <field name="model">club.team_event</field>
+            <field name="arch" type="xml">
+                <search string="Team Event">
+                    <field name="name" filter_domain="[('name','ilike',self)]"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="view_club_team_event_calendar" model="ir.ui.view">
+            <field name="name">club.team_event.calendar</field>
+            <field name="model">club.team_event</field>
+            <field name="arch" type="xml">
+                <calendar string="Évenement" date_start="date_from" date_stop="date_to">
+                    <field name="name" invisible="1"/>
+                </calendar>
+            </field>
+        </record>
+
+        <record id="action_club_team_event_form" model="ir.actions.act_window">
+            <field name="name">Équipes Événements</field>
+            <field name="res_model">club.team_event</field>
+            <field name="view_mode">tree,form,calendar</field>
+            <field name="search_view_id" ref="view_club_team_event_search"/>
+            <field name="view_id" ref="view_club_team_event_list"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Ajouter une équipe
+                </p>
+            </field>
+        </record>
+
+
+        <!--        TRAINING EVENT     -->
+        <record id="view_club_training_event_form" model="ir.ui.view">
+            <field name="name">club.training_event</field>
+            <field name="model">club.training_event</field>
+            <field name="arch" type="xml">
+                <form string="Salle Event">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="team_id" options="{'no_create_edit': True,'no_create': True}"/>
+                                <field name="room_id" options="{'no_create_edit': True,'no_create': True}"/>
+                                <field name="day_week"/>
+                                <field name="time_from" widget="float_time"/>
+                                <field name="time_to" widget="float_time"/>
+                            </group>
+                        </group>
+                    </sheet>
+
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_club_training_event_list" model="ir.ui.view">
+            <field name="name">club.training_event</field>
+            <field name="model">club.training_event</field>
+            <field name="arch" type="xml">
+                <tree string="Salle Event">
+                    <field name="name"/>
+                    <field name="team_id"/>
+                    <field name="room_id"/>
+                    <field name="day_week"/>
+                    <field name="time_from" widget="float_time"/>
+                    <field name="time_to" widget="float_time"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_club_training_event_search" model="ir.ui.view">
+            <field name="name">club.training_event</field>
+            <field name="model">club.training_event</field>
+            <field name="arch" type="xml">
+                <search string="Team Event">
+                    <field name="name" filter_domain="[('name','ilike',self)]"/>
+                    <field name="team_id" filter_domain="[('team_id.name','ilike',self)]"/>
+                    <field name="room_id" filter_domain="[('room_id.name','ilike',self)]"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="view_club_training_event_calendar" model="ir.ui.view">
+            <field name="name">club.training_event.calendar</field>
+            <field name="model">club.training_event</field>
+            <field name="arch" type="xml">
+                <calendar string="Salle Évenement" date_start="date_from" color="room_id" date_stop="date_to">
+                    <field name="team_id"/>
+                    <field name="room_id"/>
+                </calendar>
+            </field>
+        </record>
+
+        <record id="action_club_training_event_form" model="ir.actions.act_window">
+            <field name="name">Salles calendrier</field>
+            <field name="res_model">club.training_event</field>
+            <field name="view_mode">tree,form,calendar</field>
+            <field name="search_view_id" ref="view_club_training_event_search"/>
+            <field name="view_id" ref="view_club_training_event_list"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Ajouter une équipe
+                </p>
+            </field>
+        </record>
+
+
+        <!--                 SALLE -->
+
+
+        <record id="view_club_training_room_form" model="ir.ui.view">
+            <field name="name">club.training_room</field>
+            <field name="model">club.training_room</field>
+            <field name="arch" type="xml">
+                <form string="Training room">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="open_calendar"
+                                    string="Calendrier"
+                                    type="object"
+                                    icon="fa-calendar icon">
+                            </button>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="event_ids" widget="many2many_tags"/>
+                            </group>
+                        </group>
+                    </sheet>
+
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_club_training_room_list" model="ir.ui.view">
+            <field name="name">club.training_room</field>
+            <field name="model">club.training_room</field>
+            <field name="arch" type="xml">
+                <tree string="Team Event">
+                    <field name="name"/>
+                    <field name="event_ids" widget="many2many_tags"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_club_training_room_search" model="ir.ui.view">
+            <field name="name">club.training_room</field>
+            <field name="model">club.training_room</field>
+            <field name="arch" type="xml">
+                <search string="Training room">
+                    <field name="name" filter_domain="[('name','ilike',self)]"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_club_training_room_form" model="ir.actions.act_window">
+            <field name="name">Salle d'entrainement</field>
+            <field name="res_model">club.training_room</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_club_training_room_search"/>
+            <field name="view_id" ref="view_club_training_room_list"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Ajouter une salle
+                </p>
+            </field>
+        </record>
+
+
+        <!--        MEMBRE      -->
+        <record id="view_club_member_form" model="ir.ui.view">
+            <field name="name">club.member</field>
+            <field name="model">club.member</field>
+            <field name="mode">primary</field>
+            <field name="arch" type="xml">
+                <form string="Member">
+                    <sheet>
+
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_open_registrations_views"
+                                    class="oe_stat_button"
+                                    type="object"
+                                    icon="fa-paste icon">
+                                <field string="Inscriptions" name="nbr_inscription" widget="statinfo"/>
+                            </button>
+                        </div>
+                        <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="active" invisible="1"/>
+                                <field name="member_surname" class="club_name"/>
+                                <field name="member_name"/>
+                            </h1>
+                        </div>
+                        <field name="photo" widget='image' class="oe_avatar" options='{"preview_image": "photo"}'/>
+                        <group>
+                            <group>
+                                <field name="partner_id"/>
+                                <field name="mobile"/>
+                                <field name="email"/>
+                                <field name="birthday"/>
+                                <field name="birthday2"/>
+                                <field name="pointure"/>
+                                <field name="taille"/>
+                                <field name="position_player"/>
+                            </group>
+                            <group>
+                                <field name="national_register"/>
+                                <field name="assurance"/>
+                                <field name="allergies"/>
+                                <field name="actual_club"/>
+                                <field name="gdpr"/>
+                                <field name="image_rights"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_club_member_list" model="ir.ui.view">
+            <field name="name">club.member</field>
+            <field name="model">club.member</field>
+            <field name="arch" type="xml">
+                <tree string="Member">
+                    <field name="member_name"/>
+                    <field name="member_surname"/>
+                    <field name="email"/>
+                    <field name="mobile"/>
+                    <field name="taille"/>
+                    <field name="pointure"/>
+                    <field name="birthday"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_club_member_coordonnee_list" model="ir.ui.view">
+            <field name="name">club.member</field>
+            <field name="model">club.member</field>
+            <field name="arch" type="xml">
+                <tree string="Member">
+                    <field name="name"/>
+                    <field name="street" optional="show"/>
+                    <field name="street_number" optional="show"/>
+                    <field name="city" optional="show"/>
+                    <field name="zipcode" optional="show"/>
+                    <field name="email" optional="show"/>
+                    <field name="mobile" optional="show"/>
+                    <field name="phone" optional="show"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_club_member_search" model="ir.ui.view">
+            <field name="name">club.member</field>
+            <field name="model">club.member</field>
+            <field name="arch" type="xml">
+                <search string="Member">
+                    <field name="member_name" filter_domain="[('member_name','ilike',self)]"/>
+                    <field name="member_surname" filter_domain="[('member_surname','ilike',self)]"/>
+                    <field name="partner_id" filter_domain="[('partner_id.name','ilike',self)]"/>
+                    <filter string="Joueur" name="player" domain="[('member_type', '=', 'member')]"/>
+                    <filter string="Staff" name="staff" domain="[('member_type', '=', 'staff')]"/>
+                    <filter string="Entraineur" name="trainer" domain="[('member_type', '=', 'trainer')]"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_club_member_form" model="ir.actions.act_window">
+            <field name="name">Membres</field>
+            <field name="res_model">club.member</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_club_member_search"/>
+            <field name="view_id" ref="view_club_member_list"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Ajouter un membre
+                </p>
+            </field>
+        </record>
+    </data>
+</odoo>

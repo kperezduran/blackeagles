@@ -1,0 +1,500 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="an_registration_template" inherit_id="website_event.registration_template" name="Registration ITP">
+        <xpath expr="//button[hasclass('o_wait_lazy_js')]" position="replace">
+            <t t-if="not user_id._is_public()">
+                <button type="submit" class="btn btn-primary o_wait_lazy_js btn-block a-submit" t-attf-id="#{event.id}">
+                    S'inscrire
+                    <t t-if="event.seats_limited and event.seats_max and event.seats_available &lt;= (event.seats_max * 0.2)">
+                        (
+                        <t t-esc="event.seats_available"/>
+                        disponible)
+                    </t>
+                </button>
+            </t>
+            <t t-else="not user_id._is_public()">
+                <a href="/web/login">
+                    <button type="submit" class="btn btn-primary o_wait_lazy_js btn-block a-submit"
+                            t-attf-id="#{event.id}" style="pointer-events: none">
+                        Connecter-vous pour s'inscrire
+                    </button>
+                </a>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="club_team_page" name="Equipe">
+        <t t-call="website.layout">
+            <div id="wrap" class="team_container js_team">
+                <div class="team_infos">
+                    <div class="team_photo">
+                        <img class="team_image"
+                             t-attf-src="{{'/web/image/club.team/' + str(team.id) + '/image_club/500x500' if team.id else ''}}"/>
+                    </div>
+                    <div class="team_informations">
+                        <div class="team_name">
+                            <h1 t-field="team.name"/>
+                        </div>
+                        <div class="team_divison">
+                            <h2>Division:
+                                <span t-field="team.division"/>
+                            </h2>
+                        </div>
+                        <div class="team_divison">
+                            <h2>Sexe:
+                                <span t-field="team.sex"/>
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+                <div t-if='team.member_ids' class="member_list_container">
+                    <div class="member_list_subcontainer">
+                        <h2 t-if="team.sex in ('male', 'mix')">Joueurs</h2>
+                        <h2 t-else="team.sex in ('female')">Joueuses</h2>
+                        <div class="member_list">
+                            <t t-foreach="team.member_ids" t-as="member">
+                                <div class="member_list_item">
+                                    <div class="member_list_photo">
+                                        <img class="member_image"
+                                             t-attf-src="{{'/web/image/club.member/' + str(member.id) + '/photo/150x150' if member.id else ''}}"/>
+                                    </div>
+                                    <div class="member_list_name">
+                                        <span t-esc="member.member_name"/>
+                                        <span t-esc="member.member_surname"/>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+                <div t-if="team.trainer_ids" class="member_list_container">
+                    <div class="member_list_subcontainer">
+                        <h2>Entraineur(s)</h2>
+                        <div class="member_list">
+                            <t t-foreach="team.trainer_ids" t-as="member">
+                                <div class="member_list_item">
+                                    <div class="member_list_photo">
+                                        <img class="member_image"
+                                             t-attf-src="{{'/web/image/club.member/' + str(member.id) + '/photo/150x150' if member.id else ''}}"/>
+                                    </div>
+                                    <div class="member_list_name">
+                                        <span t-esc="member.member_name"/>
+                                        <span t-esc="member.member_surname"/>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+                <div t-if="team.staff_ids" class="member_list_container">
+                    <div class="member_list_subcontainer">
+                        <h2>Staff(s)</h2>
+                        <div class="member_list">
+                            <t t-foreach="team.staff_ids" t-as="member">
+                                <div class="member_list_item">
+                                    <div class="member_list_photo">
+                                        <img class="member_image"
+                                             t-attf-src="{{'/web/image/club.member/' + str(member.id) + '/photo/150x150' if member.id else ''}}"/>
+                                    </div>
+                                    <div class="member_list_name">
+                                        <span t-esc="member.member_name"/>
+                                        <span t-esc="member.member_surname"/>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+                <div class="training_calendar_container">
+                    <h2>Calendrier Entrainement</h2>
+                    <div class="training_calendar_list">
+                        <t t-foreach="team.room_id" t-as="calendrier">
+                            <div t-attf-class="training_calendar_item{{' calendar-color' + calendrier.day_week if calendrier.day_week else ''}}">
+                                <div>
+                                    <span class="calendar_label">Jour de la semaine:</span>
+                                    <span class="calendar_info" t-field="calendrier.day_week"/>
+                                </div>
+                                <div>
+                                    <span class="calendar_label">Salle:</span>
+                                    <span class="calendar_info" t-field="calendrier.room_id"/>
+                                </div>
+                                <div>
+                                    <span class="calendar_label">Horaire:</span>
+                                    <span class="calendar_info" t-esc="calendrier.date_from.strftime('%H:%M')"/>
+                                    <span class="">à</span>
+                                    <span class="calendar_info" t-esc="calendrier.date_to.strftime('%H:%M')"/>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+                <div class="training_calendar_container match">
+                    <h2>Calendrier match</h2>
+                    <div class="training_calendar_list match">
+                        <t t-foreach="team.event_ids" t-as="calendrier">
+                            <div t-attf-class="training_calendar_item match{{' calendar-color-' + calendrier.event_type if calendrier.event_type else ''}}">
+                                <div>
+                                    <span class="calendar_label match">Date:</span>
+                                    <span class="calendar_info match" t-field="calendrier.date"
+                                          t-options="{'widget': 'date', 'format': 'd MMMM y'}"/>
+                                </div>
+                                <div t-if="calendrier.location_type == 'domicile'">
+                                    <span class="calendar_label match">Domicile:</span>
+                                    <span class="calendar_info match" t-field="calendrier.team_id"/>
+                                </div>
+                                <div t-if="calendrier.location_type == 'exterior'">
+                                    <span class="calendar_label match">Domicile:</span>
+                                    <span class="calendar_info match" t-field="calendrier.adversary"/>
+                                </div>
+                                <div t-if="calendrier.date &gt;= datetime.date.today()"
+                                     style="min-width: 75px; max-width: fit-content; text-align: center;">
+                                    <span class="calendar_label match">Heure:</span>
+                                    <span class="calendar_info match" t-esc="calendrier.date_from.strftime('%H:%M')"/>
+                                </div>
+                                <div t-else="calendrier.date &gt;= datetime.date.today()"
+                                     style="min-width: 75px; max-width: fit-content; text-align: center;">
+                                    <span class="calendar_label match">score:</span>
+                                    <span class="calendar_info match" t-esc="calendrier.score"/>
+                                </div>
+                                <div t-if="calendrier.location_type == 'domicile'">
+                                    <span class="calendar_label match">Extérieur:</span>
+                                    <span class="calendar_info match" t-field="calendrier.adversary"/>
+                                </div>
+                                <div t-if="calendrier.location_type == 'exterior'">
+                                    <span class="calendar_label match">Extérieur:</span>
+                                    <span class="calendar_info match" t-field="calendrier.team_id"/>
+                                </div>
+                                <div>
+                                    <span class="calendar_label match">Étiquettes:</span>
+                                    <span class="calendar_info match" t-field="calendrier.event_type"/>
+                                </div>
+                                <div style="width: fit-content">
+                                    <a t-attf-href="https://www.google.com/maps/search/?api=1&amp;query={{calendrier._get_adress_google_link()}}"
+                                       target="_blank">
+                                        <span class="fa fa-map-marker"/>
+                                    </a>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+
+
+                <div class="calendar-container">
+                    <h2>Calendrier</h2>
+                    <div class="calendar">
+
+                        <div class="outer">
+
+
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th class="headcol"></th>
+                                        <th>Lun</th>
+                                        <th>Mar</th>
+                                        <th class="today">Mer</th>
+                                        <th>Jeu</th>
+                                        <th>Ven</th>
+                                        <th class="secondary">Sam</th>
+                                        <th class="secondary">Dim</th>
+                                    </tr>
+                                </thead>
+                            </table>
+
+                            <div class="wrap-calendar">
+                                <table class="offset">
+
+                                    <tbody>
+                                        <tr>
+                                            <td class="headcol"></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td class="past"></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="headcol">6:00</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td class="past"></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="headcol"></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td class="past"></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="headcol">7:00</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td class="past"></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="headcol"></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td class="now"></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="headcol">8:00</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="headcol"></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td>
+                                                <div class="event double">
+                                                    <input id="check" type="checkbox" class="checkbox"/>
+                                                    <label for="check"></label>8:30–9:30 Yoga
+                                                </div>
+                                            </td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="headcol">9:00</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="headcol"></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="headcol">10:00</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td>
+                                                <div class="event double">
+                                                    <input id="check" type="checkbox" class="checkbox"/>
+                                                    <label for="check"></label>10:00–11:00 Meeting
+                                                </div>
+                                            </td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="headcol"></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="headcol">11:00</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="headcol"></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="headcol">12:00</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="headcol"></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="headcol">13:00</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="headcol"></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="headcol">14:00</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="headcol"></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="headcol">15:00</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="headcol"></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="headcol">16:00</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="headcol"></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="headcol">17:00</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="headcol"></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="headcol">18:00</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="headcol"></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>

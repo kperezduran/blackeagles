@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!--        EVENTS      -->
+        <record id="view_club_event_form" model="ir.ui.view">
+            <field name="name">club.event</field>
+            <field name="model">club.event</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <field name="is_published" widget="website_redirect_button"/>
+
+                            <button name="action_open_registrations_views"
+                                    class="oe_stat_button"
+                                    type="object"
+                                    icon="fa-paste icon">
+                                <field string="Inscriptions" name="nbr_inscrit" widget="statinfo"/>
+                            </button>
+                            <button name="action_open_registrations_sent_views"
+                                    class="oe_stat_button"
+                                    type="object"
+                                    icon="fa-paste icon">
+                                <field string="Demandes" name="nbr_demande" widget="statinfo"/>
+                            </button>
+                            <button name="action_open_registrations_draft_views"
+                                    class="oe_stat_button"
+                                    type="object"
+                                    icon="fa-paste icon">
+                                <field string="Paniers" name="nbr_panier" widget="statinfo"/>
+                            </button>
+                            <button name="action_open_sale_order"
+                                    class="oe_stat_button"
+                                    type="object"
+                                    icon="fa-dollar icon">
+                                <field name="total_amount" widget="statinfo"/>
+                            </button>
+                            <button class="oe_stat_button" name="open_event_calendars"
+                                    icon="fa-calendar"
+                                    type="object" invisible="type not in ('annual_child','annual_adult', 'after')">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_value">
+                                        Calendriers
+                                    </span>
+                                </div>
+                            </button>
+                            <button class="oe_stat_button" name="open_event_options"
+                                    icon="fa-calendar"
+                                    type="object" invisible="type in ('annual_child','annual_adult', 'after')">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_value">
+                                        Semaines
+                                    </span>
+                                </div>
+                            </button>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="category_id" widget="many2many_tags"
+                                       domain="[('event_id', '=', id)]"/>
+                                <field name="type"/>
+                                <field name="date_start" string="Date" widget="daterange"
+                                       options="{'end_date_field': 'date_end'}"/>
+                                <!--                                <field name="product_id"/>-->
+                            </group>
+                            <group>
+                                <field name="title"/>
+                                <field name="description"/>
+                                <field name="is_anderlecht"/>
+                                <field name="mollie_obligatoire"/>
+                                <field name="banner" widget="image" class="float-left oe_avatar"/>
+                                <field name="product_ids" widget="many2many_tags"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Plages de paiements" name="prices"
+                                  invisible="type not in ('annual_child','annual_adult', 'after')">
+                                <field name="payment_ids" mode="tree">
+                                    <tree string="Plage de paiements" editable="bottom" limit="200">
+
+                                        <field name="sequence" widget="handle"/>
+                                        <field name="training_days"/>
+                                        <field name="price"/>
+                                    </tree>
+                                </field>
+
+                            </page>
+                            <page string="Type d'options" name="prices_option"
+                                  invisible="type not in ('stage', 'tournament')">
+                                <field name="payment_ids" mode="tree">
+                                    <tree string="Options" editable="bottom" limit="200">
+
+                                        <field name="sequence" widget="handle"/>
+                                        <field name="training_days" invisible="1"/>
+                                        <field name="training_name"/>
+                                        <field name="price"/>
+                                    </tree>
+                                </field>
+
+                            </page>
+                            <page string="Emails" name="emails">
+                                <field name="event_mail_ids">
+                                    <tree string="Communication" editable="bottom">
+                                        <field name="sequence" widget="handle"/>
+                                        <field name="notification_type"/>
+                                        <field name="template_model_id" column_invisible="True"/>
+                                        <field name="template_ref"
+                                               options="{'hide_model': True, 'no_quick_create': True}"
+                                               context="{'filter_template_on_event': True, 'default_model': 'event.registration'}"/>
+                                        <field name="interval_nbr" readonly="interval_unit == 'now'"/>
+                                        <field name="interval_unit"/>
+                                        <field name="interval_type"/>
+                                        <field name="scheduled_date" groups="base.group_no_one"/>
+                                        <field name="mail_count_done"/>
+                                        <field name="mail_state" widget="event_icon_selection" string=" " nolabel="1"
+                                               options="{'sent': 'fa fa-check', 'scheduled': 'fa fa-hourglass-half', 'running': 'fa fa-cogs'}"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_club_event_list" model="ir.ui.view">
+            <field name="name">club.event</field>
+            <field name="model">club.event</field>
+            <field name="arch" type="xml">
+                <tree string="Team">
+                    <field name="website_sequence" widget="handle"/>
+                    <field name="name"/>
+                    <field name="type"/>
+                    <field name="date_start" string="Date" widget="daterange"
+                           options="{'end_date_field': 'date_end'}"/>
+                    <field name="title"/>
+                    <field name="description"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_club_event_search" model="ir.ui.view">
+            <field name="name">club.event</field>
+            <field name="model">club.event</field>
+            <field name="arch" type="xml">
+                <search string="Team">
+                    <field name="name" filter_domain="[('name','ilike',self)]"/>
+                </search>
+            </field>
+        </record>
+
+
+        <record id="action_club_event_form" model="ir.actions.act_window">
+            <field name="name">Club événement</field>
+            <field name="res_model">club.event</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_club_event_search"/>
+            <field name="view_id" ref="view_club_event_list"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Ajouter un événement
+                </p>
+            </field>
+        </record>
+        <!--        EVENTS INSCRIPTION     -->
+        <record id="view_club_inscription_form" model="ir.ui.view">
+            <field name="name">club.inscription.form</field>
+            <field name="model">club.inscription</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <header>
+                            <button name="action_create_order" string="Créer Commande" type="object" class="btn-primary" invisible="sale_order_line_id"/>
+                            <button name="action_update_order" string="Mise à jour Commande" type="object" class="btn-primary" invisible="not sale_order_line_id"/>
+
+                        </header>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="payment_state"/>
+                                <field name="state"/>
+                                <field name="date"/>
+                                <field name="position_player"/>
+                                <field name="taille"/>
+                                <field name="pointure"/>
+                                <field name="birthday"/>
+                                <field name="member_id"/>
+                                <field name="event_id"/>
+                                <field name="sale_order_line_id"/>
+                                <field name="psale_order_line_id"/>
+                                <field name="sale_order_id"/>
+                                <field name="category_id" domain="[('event_id', '=', event_id)]"/>
+                                <field name="category_calendar_ids" domain="[('category_id', '=', category_id)]"
+                                       invisible="selected_option"/>
+                                <field name="selected_option" domain="[('event_id', '=', event_id)]"
+                                       invisible="category_calendar_ids">
+                                    <tree>
+                                        <field name="training_name"/>
+                                    </tree>
+                                </field>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_club_inscription_list" model="ir.ui.view">
+            <field name="name">club.inscription.tree</field>
+            <field name="model">club.inscription</field>
+            <field name="arch" type="xml">
+                <tree string="Inscription">
+
+
+                    <field name="member_name"/>
+                    <field name="member_surname"/>
+                    <field name="email"/>
+                    <field name="mobile"/>
+                    <field name="age_member"/>
+                    <field name="birthday2"/>
+                    <field name="position_player"/>
+                    <field name="pointure"/>
+                    <field name="taille"/>
+                    <field name="state"/>
+                    <field name="state"/>
+                    <field name="payment_state"/>
+                    <field name="date"/>
+                    <field name="member_id"/>
+                    <field name="event_id"/>
+                    <field name="sale_order_line_id"/>
+                    <field name="category_id"/>
+                    <field name="category_calendar_ids" widget="many2many_tags"/>
+                </tree>
+            </field>
+        </record>
+
+
+        <record id="view_club_inscription_search" model="ir.ui.view">
+            <field name="name">club.inscription</field>
+            <field name="model">club.inscription</field>
+            <field name="arch" type="xml">
+                <search string="Member">
+                    <field name="name" filter_domain="[('name','ilike',self)]"/>
+                     <group expand="0" string="Group By">
+                        <filter string="Plages de paiements" name="group_by_option" context="{'group_by':'category_calendar_ids'}"/>
+                        <filter string="Calendriers" name="group_by_calendar" context="{'group_by':'selected_option'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_club_inscription_form" model="ir.actions.act_window">
+            <field name="name">Club événement inscriptions</field>
+            <field name="res_model">club.inscription</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="view_club_inscription_list"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Ajouter une inscription
+                </p>
+            </field>
+        </record>
+
+        <!--        EVENTS INSCRIPTION     -->
+        <record id="view_club_event_category_form" model="ir.ui.view">
+            <field name="name">club.event_category.form</field>
+            <field name="model">club.event_category</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+
+                            <button name="action_open_registrations_views"
+                                    class="oe_stat_button"
+                                    type="object"
+                                    icon="fa-paste icon">
+                                <field string="Inscriptions" name="nbr_inscrit" widget="statinfo"/>
+                            </button>
+                            <button name="action_open_registrations_sent_views"
+                                    class="oe_stat_button"
+                                    type="object"
+                                    icon="fa-paste icon">
+                                <field string="Demandes" name="nbr_demande" widget="statinfo"/>
+                            </button>
+                            <button name="action_open_registrations_draft_views"
+                                    class="oe_stat_button"
+                                    type="object"
+                                    icon="fa-paste icon">
+                                <field string="Panier" name="nbr_panier" widget="statinfo"/>
+                            </button>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="event_id"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Calendrier Hebdomadaire" name="calendar">
+                                <field name="resource_calendar_ids" mode="tree">
+                                    <tree string="Plade de paiements" editable="bottom" limit="200">
+                                        <field name="web_name"/>
+                                        <field name="week_day"/>
+                                        <field name="hour_from" widget="float_time"/>
+                                        <field name="hour_to" widget="float_time"/>
+                                        <field name="registration_available"/>
+                                        <field name="count_place"/>
+                                        <field name="limit_place"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_club_event_category_list" model="ir.ui.view">
+            <field name="name">club.event_category.tree</field>
+            <field name="model">club.event_category</field>
+            <field name="arch" type="xml">
+                <tree string="Catégories">
+                    <field name="sequence" widget="handle"/>
+                    <field name="name"/>
+                    <field name="event_id"/>
+                </tree>
+            </field>
+        </record>
+
+
+        <record id="view_club_event_category_search" model="ir.ui.view">
+            <field name="name">club.event_category</field>
+            <field name="model">club.event_category</field>
+            <field name="arch" type="xml">
+                <search string="Catégorie">
+                    <field name="name" filter_domain="[('name','ilike',self)]"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_club_event_category_form" model="ir.actions.act_window">
+            <field name="name">Club événement catégories</field>
+            <field name="res_model">club.event_category</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="view_club_event_category_list"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Ajouter une catégorie
+                </p>
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

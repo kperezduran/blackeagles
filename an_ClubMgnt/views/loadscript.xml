@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="assets_frontend" inherit_id="web.assets_frontend" name="Website Assets Club Management">
+        <xpath expr="//link[last()]" position="after">
+            <link rel="stylesheet" type="text/css" href="/an_ClubMgnt/static/src/css/custom.css"/>
+<!--             <link rel="stylesheet" type="text/css" href="/an_ClubMgnt/static/src/css/calendar.css"/> -->
+        </xpath>
+<!--        <xpath expr="script[last()]" position="after"> -->
+<!--         <script type="text/javascript" src="/an_eventClub/static/src/js/event.js"/> -->
+<!--        </xpath> -->
+    </template>
+
+    <template id="assets_backend" name="Club Management assets" inherit_id="web.assets_backend">
+        <xpath expr="//link[last()]" position="after">
+            <link rel="stylesheet" type="text/css" href="/an_ClubMgnt/static/src/css/backend.css"/>
+        </xpath>
+    </template>
+
+</odoo>

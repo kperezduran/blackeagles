@@ -1,0 +1,869 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="club_register_annual" name="Club Event Register Annual Form">
+        <div class="container">
+            <div class="row mt16 o_portal_member_sidebar">
+                <div class=" col-lg col-12 justify-content-end w-100">
+                    <div class="card pb-5">
+                        <div class="card-body">
+                            <div class="">
+                                <div class="preregister_container">
+                                    <t t-set="member_exists"
+                                       t-value="request.env.user.sudo().partner_id.club_member_id"/>
+                                    <t t-if="member_exists and request.env.user.sudo().partner_id.club_member_id">
+                                        <t t-set="member"
+                                           t-value="request.env.user.sudo().partner_id.club_member_id[-1]"/>
+                                        <t t-set="is_subscribed"
+                                           t-value="member.is_subscribed(event.id)"/>
+                                    </t>
+                                    <div>
+                                        <label class="select_register_type_label" for="register_type">Choisissez :
+                                        </label>
+
+                                        <select class="select_register_type" name="register_type">
+                                            <option class="select_register_type_value" value="new">
+                                                Nouvelle inscription
+                                            </option>
+                                            <option t-if="member_exists" class="select_register_type_value"
+                                                    value="exist" selected="1">
+                                                Déjà enregistré(e)
+                                            </option>
+                                        </select>
+                                    </div>
+                                    <div t-attf-class="select_register_member{{' hidden' if not member_exists else ''}}">
+                                        <label class="select_register_type_label" for="register_member">Membre :</label>
+                                        <select class="input_register_member" name="register_member">
+                                            <!--                                            <option value="">-->
+                                            <!--                                            </option>-->
+                                            <t t-foreach="request.env.user.sudo().partner_id.club_member_id"
+                                               t-as="member">
+
+                                                <option t-if='member_last' t-att-value="member.id" selected="1">
+                                                    <t t-out="member.name"/>
+                                                </option>
+                                                <option t-else='member_last' t-att-value="member.id">
+                                                    <t t-out="member.name"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div t-if="is_subscribed" class="already_subscribed_msg">Le membre
+                                    <span t-out="member.name"/>
+                                    est déjà inscript
+                                </div>
+                                <form t-attf-action="{{'/club/register_member/' + str(member.id) + '/' + str(event.id) if member_exists else '/club/register_create/' + str(event.id)}}"
+                                      class="register_page_form"
+                                      method="post">
+                                    <input type="hidden" id="token" name="csrf_token"
+                                           t-att-value="request.csrf_token()"/>
+                                    <input type="hidden" id="event_id" name="event_id" t-att-value="event.id"/>
+                                    <div class="row o_portal_details">
+                                        <div class="col-lg-12">
+                                            <div t-if="member_exists"
+                                                 t-attf-class="row register_form_row informations{{' is_subscribed' if is_subscribed else ''}}">
+
+                                                <input type="hidden" name="member_id"
+                                                       t-attf-data-value="{{member.id if member_exists else ''}}"/>
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label">Nom et prénom</label>
+                                                    <div class="portal_member_name">
+                                                        <input type="text" name="member_name" class="form-control"
+                                                               t-att-value="member_name or member.member_name" required="1"
+                                                               placeholder="Nom"/>
+                                                        <input type="text" name="member_surname"
+                                                               class="form-control" required="1"
+                                                               t-att-value="member_surname or member.member_surname"
+                                                               placeholder="Prénom"/>
+                                                    </div>
+                                                </div>
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label" for="email">Email</label>
+                                                    <input type="email" name="email" class="form-control" required="1"
+                                                           t-att-value="email or member.email"/>
+                                                </div>
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label" for="mobile">Mobile</label>
+                                                    <input type="phone" name="mobile" class="form-control" required="1"
+                                                           t-att-value="mobile or member.mobile"/>
+                                                </div>
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label" for="birthday">Date de naissance
+                                                    </label>
+                                                    <input type="date" name="birthday" class="form-control" required="1"
+                                                           t-att-value="birthday or member.birthday"/>
+                                                </div>
+
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label" for="national_register">N°
+                                                        Registre National
+                                                    </label>
+                                                    <input type="text" name="national_register" class="form-control" required="1"
+                                                           t-att-value="national_register or member.national_register"/>
+                                                </div>
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label" for="actual_club">Club Actuel
+                                                    </label>
+                                                    <input type="text" name="actual_club" class="form-control"
+                                                           t-att-value="actual_club or member.actual_club"/>
+                                                </div>
+
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label" for="position_player">Position du
+                                                        joueur
+                                                    </label>
+                                                    <select id="position_player" name="position_player"
+                                                            class="form-control" required="1">
+                                                        <option value="">-- Choississez une position --</option>
+                                                        <t t-foreach="['gardien', 'milieu', 'attaquant', 'defenseur']"
+                                                           t-as="position"
+                                                           t-key="position">
+                                                            <option t-if="position == member.position_player"
+                                                                    t-att-value="size"
+                                                                    selected="1">
+                                                                <t t-esc="position"/>
+                                                            </option>
+                                                            <option t-else="position == member.position_player"
+                                                                    t-att-value="position">
+                                                                <t t-esc="position"/>
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label" for="allergies">Allergies</label>
+                                                    <input type="text" name="allergies" class="form-control"
+                                                           t-att-value="allergies or member.allergies"/>
+                                                </div>
+                                                <div t-attf-class="form-group col-xl-6"/>
+                                                <div t-attf-class="form-group col-xl-6 portal_input_checkbox">
+                                                    <label class="col-form-label" for="gdpr">J'accepte les
+                                                        conditions
+                                                        GDPR
+                                                    </label>
+                                                    <input type="checkbox" name="gdpr" class="form-control" required="1"
+                                                           t-att-checked="gdpr or member.gdpr"/>
+                                                </div>
+                                                <div t-attf-class="form-group col-xl-6 portal_input_checkbox">
+                                                    <label class="col-form-label" for="image_rights">Je consents mon
+                                                        droit à l'image
+                                                    </label>
+                                                    <input type="checkbox" name="image_rights" class="form-control" required="1"
+                                                           t-att-checked="image_rights or member.image_rights"/>
+                                                </div>
+                                            </div>
+                                            <div t-else="member_exists" class="row register_form_row informations">
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label">Nom et prénom/Surname</label>
+                                                    <div class="portal_member_name">
+                                                        <input type="text" name="member_name" class="form-control" required="1"
+                                                               placeholder="Nom"/>
+                                                        <input type="text" name="member_surname" required="1"
+                                                               class="form-control"
+                                                               placeholder="Prénom"/>
+                                                    </div>
+                                                </div>
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label" for="email">Email</label>
+                                                    <input type="email" name="email" class="form-control" required="1"/>
+                                                </div>
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label" for="mobile">Mobile</label>
+                                                    <input type="phone" name="mobile" class="form-control" required="1"/>
+                                                </div>
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label" for="birthday">Date de naissance
+                                                    </label>
+                                                    <input type="date" name="birthday" class="form-control" required="1"/>
+                                                </div>
+
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label" for="national_register">N°
+                                                        Registre National
+                                                    </label>
+                                                    <input type="text" name="national_register" class="form-control" required="1"/>
+                                                </div>
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label" for="actual_club">Club Actuel</label>
+                                                    <input type="text" name="actual_club" class="form-control"/>
+                                                </div>
+
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label" for="position_player">Position du
+                                                        joueur
+                                                    </label>
+                                                    <select id="position_player" name="position_player"
+                                                            class="form-control" required="1">
+                                                        <option value="">-- Choississez une position --</option>
+                                                        <t t-foreach="['gardien', 'milieu', 'attaquant', 'defenseur']"
+                                                           t-as="position"
+                                                           t-key="position">
+                                                            <option
+                                                                    t-att-value="position">
+                                                                <t t-esc="position"/>
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label" for="allergies">Allergies</label>
+                                                    <input type="text" name="allergies" class="form-control"/>
+                                                </div>
+                                                <div t-attf-class="form-group col-xl-6"/>
+                                                <div t-attf-class="form-group col-xl-6 portal_input_checkbox">
+                                                    <label class="col-form-label" for="gdpr">J'accepte les conditions
+                                                        GDPR
+                                                    </label>
+                                                    <input type="checkbox" name="gdpr" class="form-control" required="1"/>
+                                                </div>
+                                                <div t-attf-class="form-group col-xl-6 portal_input_checkbox">
+                                                    <label class="col-form-label" for="image_rights">Je consents mon
+                                                        droit à l'image
+                                                    </label>
+                                                    <input type="checkbox" name="image_rights" class="form-control" required="1"/>
+                                                </div>
+                                            </div>
+                                            <div class="row register_form_row calendar hidden">
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label">catégories</label>
+                                                    <select id="category_id" name="category_id" required="1"
+                                                            class="form-control input_register_calendar_categ">
+
+                                                        <option value="">
+                                                            -- Choississez une catégorie --
+                                                        </option>
+                                                        <t t-foreach="event.category_id" t-as="category">
+                                                            <option t-att-value="category.id">
+                                                                <t t-out="category.name"/>
+                                                            </option>
+                                                        </t>
+                                                    </select>
+
+                                                </div>
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label">Horaire</label>
+                                                    <div class="calendar_category show">
+
+                                                    </div>
+                                                    <t t-foreach="event.category_id" t-as="category">
+                                                        <div class="calendar_category hidden"
+                                                             t-attf-id="calendarcategory{{category.id}}">
+                                                            <t t-foreach="category.resource_calendar_ids"
+                                                               t-as="calendar">
+                                                                <div class="calendar_input">
+                                                                    <t t-if="calendar.registration_available">
+                                                                        <input type="checkbox"
+                                                                               class="input_calendar_day"
+                                                                               t-attf-id="calendar{{calendar.id}}"
+                                                                               t-attf-value="{{calendar.id}}"
+                                                                               t-attf-name="calendar{{calendar.id}}"/>
+                                                                        <label t-attf-for="calendar{{calendar.id}}">
+                                                                            <span t-field="calendar.web_name"/>
+                                                                            de
+                                                                            <span t-out="int(calendar.hour_from)"
+                                                                                  style="margin-left: 5px"/>:<span t-out="'%02d' % int((calendar.hour_from - int(calendar.hour_from)) * 60)"/>
+                                                                            à
+                                                                            <span t-out="int(calendar.hour_to)"/>:<span t-out="'%02d' % int((calendar.hour_to - int(calendar.hour_to)) * 60)"/>
+                                                                        </label>
+                                                                    </t>
+                                                                    <t t-else="calendar.registration_available">
+                                                                        <label t-attf-for="calendar{{calendar.id}}">
+                                                                            <span t-field="calendar.web_name"/>
+                                                                            de
+                                                                            <span t-out="int(calendar.hour_from)"/>:<span t-out="'%02d' % int((calendar.hour_from - int(calendar.hour_from)) * 60)"/>
+                                                                            à
+                                                                            <span t-out="int(calendar.hour_to)"/>:<span t-out="'%02d' % int((calendar.hour_to - int(calendar.hour_to)) * 60)"/>
+                                                                            <span style="color: red;margin-left: 5px">
+                                                                                (Complet)
+                                                                            </span>
+                                                                        </label>
+                                                                    </t>
+                                                                </div>
+                                                            </t>
+                                                        </div>
+                                                    </t>
+                                                    <div class="option_error text-danger" style="display:none;">
+                                                        Veuillez sélectionner une option.
+                                                    </div>
+
+                                                </div>
+
+                                                <div class="form-group col-xl-12 register_form_prices">
+                                                    <div class="label_total">Total:</div>
+                                                    <div><span class="register_value">0</span>€
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="portal_member_action">
+                                                <div class="btn btn-secondary js_register_reload hidden">
+                                                    Finir et faire une nouvelle inscription
+                                                    <span class="fa fa-plus"/>
+                                                </div>
+                                                <button type="submit"
+                                                        class="btn btn-primary float-right mb32 js_register hidden">
+                                                    Finir l'inscription
+                                                    <span class="fa fa-long-arrow-right"/>
+                                                </button>
+
+                                                <div t-attf-class="btn btn-primary js_second_step{{' is_subscribed' if is_subscribed else ''}}">
+                                                    continuer
+                                                    <span class="fa fa-arrow-right"/>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+    <template id="club_register_stage" name="Club Event Register Stage Form">
+        <div class="container">
+            <div class="row mt16 o_portal_member_sidebar">
+                <div class=" col-lg col-12 justify-content-end w-100">
+                    <div class="card pb-5">
+                        <div class="card-body">
+                            <div class="">
+                                <div class="preregister_container">
+                                    <t t-set="member_exists"
+                                       t-value="request.env.user.sudo().partner_id.club_member_id"/>
+                                    <t t-if="member_exists and request.env.user.sudo().partner_id.club_member_id">
+                                        <t t-set="member"
+                                           t-value="request.env.user.sudo().partner_id.club_member_id[-1]"/>
+                                        <t t-set="is_subscribed"
+                                           t-value="member.is_subscribed(event.id)"/>
+                                    </t>
+                                    <div>
+                                        <label class="select_register_type_label" for="register_type">Choisissez :
+                                        </label>
+
+                                        <select class="select_register_type" name="register_type">
+                                            <option class="select_register_type_value" value="new">
+                                                Nouvelle inscription
+                                            </option>
+                                            <option t-if="member_exists" class="select_register_type_value"
+                                                    value="exist" selected="1">
+                                                Déjà enregistré(e)
+                                            </option>
+                                        </select>
+                                    </div>
+                                    <div t-attf-class="select_register_member{{' hidden' if not member_exists else ''}}">
+                                        <label class="select_register_type_label" for="register_member">Membre :</label>
+                                        <select class="input_register_member" name="register_member">
+                                            <!--                                            <option value="">-->
+                                            <!--                                            </option>-->
+                                            <t t-foreach="request.env.user.sudo().partner_id.club_member_id"
+                                               t-as="member">
+
+                                                <option t-if='member_last' t-att-value="member.id" selected="1">
+                                                    <t t-out="member.name"/>
+                                                </option>
+                                                <option t-else='member_last' t-att-value="member.id">
+                                                    <t t-out="member.name"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div t-if="is_subscribed" class="already_subscribed_msg">Le membre
+                                    <span t-out="member.name"/>
+                                    est déjà inscript
+                                </div>
+                                <form t-attf-action="{{'/club/register_member/' + str(member.id) + '/' + str(event.id) if member_exists else '/club/register_create/' + str(event.id)}}"
+                                      class="register_page_form"
+                                      method="post">
+                                    <input type="hidden" id="token" name="csrf_token"
+                                           t-att-value="request.csrf_token()"/>
+                                    <input type="hidden" id="event_id" name="event_id" t-att-value="event.id"/>
+                                    <div class="row o_portal_details">
+                                        <div class="col-lg-12">
+                                            <div t-if="member_exists"
+                                                 t-attf-class="row register_form_row informations{{' is_subscribed' if is_subscribed else ''}}">
+
+                                                <input type="hidden" name="member_id"
+                                                       t-attf-data-value="{{member.id if member_exists else ''}}"/>
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label">Nom et prénom</label>
+                                                    <div class="portal_member_name">
+                                                        <input type="text" name="member_name" class="form-control"
+                                                               t-att-value="member_name or member.member_name" required="1"
+                                                               placeholder="Nom"/>
+                                                        <input type="text" name="member_surname"
+                                                               class="form-control"
+                                                               t-att-value="member_surname or member.member_surname" required="1"
+                                                               placeholder="Prénom"/>
+                                                    </div>
+                                                </div>
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label" for="email">Email</label>
+                                                    <input type="email" name="email" class="form-control" required="1"
+                                                           t-att-value="email or member.email"/>
+                                                </div>
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label" for="mobile">Mobile</label>
+                                                    <input type="phone" name="mobile" class="form-control" required="1"
+                                                           t-att-value="mobile or member.mobile"/>
+                                                </div>
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label" for="birthday">Date de naissance
+                                                    </label>
+                                                    <input type="date" name="birthday" class="form-control" required="1"
+                                                           t-att-value="birthday or member.birthday"/>
+                                                </div>
+
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label" for="national_register">N°
+                                                        Registre National
+                                                    </label>
+                                                    <input type="text" name="national_register" class="form-control" required="1"
+                                                           t-att-value="national_register or member.national_register"/>
+                                                </div>
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label" for="actual_club">Club Actuel
+                                                    </label>
+                                                    <input type="text" name="actual_club" class="form-control"
+                                                           t-att-value="actual_club or member.actual_club"/>
+                                                </div>
+
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label" for="position_player">Position du joueur</label>
+                                                    <select id="position_player" name="position_player" class="form-control" required="1">
+                                                        <option value="">-- Choississez une position --</option>
+                                                        <t t-foreach="['gardien', 'milieu', 'attaquant', 'defenseur']" t-as="position"
+                                                           t-key="position">
+                                                            <option t-if="position == member.position_player" t-att-value="position"
+                                                                    selected="1">
+                                                                <t t-esc="position"/>
+                                                            </option>
+                                                            <option t-else="position == member.position_player" t-att-value="position">
+                                                                <t t-esc="position"/>
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label" for="allergies">Allergies</label>
+                                                    <input type="text" name="allergies" class="form-control"
+                                                           t-att-value="allergies or member.allergies"/>
+                                                </div>
+                                                <div t-attf-class="form-group col-xl-6"/>
+                                                <div t-attf-class="form-group col-xl-6 portal_input_checkbox">
+                                                    <label class="col-form-label" for="gdpr">J'accepte les
+                                                        conditions
+                                                        GDPR
+                                                    </label>
+                                                    <input type="checkbox" name="gdpr" class="form-control" required="1"
+                                                           t-att-checked="gdpr or member.gdpr"/>
+                                                </div>
+                                                <div t-attf-class="form-group col-xl-6 portal_input_checkbox">
+                                                    <label class="col-form-label" for="image_rights">Je consents mon
+                                                        droit à l'image
+                                                    </label>
+                                                    <input type="checkbox" name="image_rights" class="form-control" required="1"
+                                                           t-att-checked="image_rights or member.image_rights"/>
+                                                </div>
+                                            </div>
+                                            <div t-else="member_exists" class="row register_form_row informations">
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label">Nom et prénom/Surname</label>
+                                                    <div class="portal_member_name">
+                                                        <input type="text" name="member_name" class="form-control" required="1"
+                                                               placeholder="Nom"/>
+                                                        <input type="text" name="member_surname"
+                                                               class="form-control"
+                                                               placeholder="Prénom"/>
+                                                    </div>
+                                                </div>
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label" for="email">Email</label>
+                                                    <input type="email" name="email" class="form-control" required="1"/>
+                                                </div>
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label" for="mobile">Mobile</label>
+                                                    <input type="phone" name="mobile" class="form-control" required="1"/>
+                                                </div>
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label" for="birthday">Date de naissance
+                                                    </label>
+                                                    <input type="date" name="birthday" class="form-control" required="1"/>
+                                                </div>
+
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label" for="national_register">N°
+                                                        Registre National
+                                                    </label>
+                                                    <input type="text" name="national_register" class="form-control"/>
+                                                </div>
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label" for="actual_club">Club Actuel</label>
+                                                    <input type="text" name="actual_club" class="form-control"/>
+                                                </div>
+
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label" for="position_player">Position du joueur</label>
+                                                    <select id="position_player" name="position_player" class="form-control" required="1">
+                                                        <option value="">-- Choississez une position --</option>
+                                                        <t t-foreach="['gardien', 'milieu', 'attaquant', 'defenseur']" t-as="position"
+                                                           t-key="position">
+                                                            <option  t-att-value="position">
+                                                                <t t-esc="position"/>
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label" for="allergies">Allergies</label>
+                                                    <input type="text" name="allergies" class="form-control"/>
+                                                </div>
+                                                <div t-attf-class="form-group col-xl-6"/>
+                                                <div t-attf-class="form-group col-xl-6 portal_input_checkbox">
+                                                    <label class="col-form-label" for="gdpr">J'accepte les conditions
+                                                        GDPR
+                                                    </label>
+                                                    <input type="checkbox" name="gdpr" class="form-control" required="1"/>
+                                                </div>
+                                                <div t-attf-class="form-group col-xl-6 portal_input_checkbox">
+                                                    <label class="col-form-label" for="image_rights">Je consents mon
+                                                        droit à l'image
+                                                    </label>
+                                                    <input type="checkbox" name="image_rights" class="form-control" required="1"/>
+                                                </div>
+                                            </div>
+                                            <div t-attf-class="row register_form_row plage{{' is_subscribed' if is_subscribed else ''}}">
+                                                <div t-attf-class="form-group col-xl-6">
+                                                    <label class="col-form-label">Options</label>
+                                                    <t t-foreach="event.payment_ids" t-as="option">
+                                                        <div t-attf-class="option_item">
+                                                            <input type="checkbox" class="input_option"
+                                                                   t-attf-id="option{{option.id}}"
+                                                                   t-attf-value="{{option.id}}"
+                                                                   t-attf-name="option{{option.id}}"
+                                                                   t-att-data-price="option.price"/>
+                                                            <label t-attf-for="option{{option.id}}">
+                                                                <span t-out="option.training_name"/>
+                                                                <span t-out="option.price"/>
+                                                                €
+                                                            </label>
+                                                        </div>
+                                                    </t>
+                                                    <div class="option_error text-danger" style="display:none;">
+                                                        Veuillez sélectionner une option.
+                                                    </div>
+
+                                                </div>
+
+                                                <div class="form-group col-xl-12 register_form_prices">
+                                                    <div class="label_total">Total:</div>
+                                                    <div><span class="register_value">0</span>€
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="portal_member_action">
+                                                <div t-attf-class="btn btn-secondary js_register_reload{{' is_subscribed' if is_subscribed else ''}}">
+                                                    Finir et faire une nouvelle inscription
+                                                    <span class="fa fa-plus"/>
+                                                </div>
+                                                <button type="submit"
+                                                        t-attf-class="btn btn-primary float-right mb32 js_register{{' is_subscribed' if is_subscribed else ''}}">
+                                                    Finir l'inscription
+                                                    <span class="fa fa-long-arrow-right"/>
+                                                </button>
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <t t-foreach="event.product_ids" t-as="product">
+
+            <section
+                    class="s_d_single_product_cover_snippet_wrapper tp-show-variant-image tp-droggol-builder-snippet pb64 pt64"
+                    data-tp-snippet-id="s_d_single_product_cover_snippet"
+                    t-attf-data-selection-info='{"selectionType":"manual","recordsIDs":[{{product.id}}]}'>
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="order-lg-2 mb-4 mb-lg-0 col-lg-7 offset-lg-1 o_colored_level">
+                            <img t-attf-src="/web/image/product.template/{{product.id}}/image_1920"
+                                 alt="" class="img img-fluid mx-auto tp-variant-image o_we_custom_image"
+                                 data-mimetype="image/webp"
+                                 data-mimetype-before-conversion="image/png" data-resize-width="690"/>
+                        </div>
+                        <div class="order-lg-1 col-lg-4">
+                            <div class="s_d_single_product_cover_snippet border dr_not_editable shadow-sm tp-rounded-border p-3 p-md-5 bg-white"/>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </t>
+    </template>
+    <template id="club_event_page" name="Club Event Page">
+        <t t-call="website.layout">
+            <t t-set="pageName" t-value="'club_event_page'"/>
+
+            <t t-set="banner" t-value="'/web/image/club.event/%s/banner' % event.id"/>
+            <t t-set="pageTitle" t-value="event.title"/>
+            <t t-set="subdescription" t-value="event.description"/>
+            <t t-set="register_btn" t-value="'/club_event/%s/register' % event.id"/>
+
+
+            <section class="pageContent">
+                <div class="container">
+                    <div class="club_event_html_container_value" t-field="event.html_content"/>
+                </div>
+
+            </section>
+
+        </t>
+    </template>
+    <template id="club_register_event_page" name="Club Register Event Page">
+        <t t-call="website.layout">
+            <t t-set="pageName" t-value="'club_event_page'"/>
+
+            <t t-set="banner" t-value="'/web/image/club.event/%s/banner' % event.id"/>
+            <t t-set="pageTitle" t-value="event.title"/>
+            <t t-set="subdescription" t-value="event.description"/>
+
+
+            <section class="pageContent">
+
+                <div class="form_container">
+                    <t t-if="event.type in ('annual_child', 'annual_adult', 'after')"
+                       t-call="an_ClubMgnt.club_register_annual"/>
+                    <t t-if="event.type in ('stage', 'tournament')" t-call="an_ClubMgnt.club_register_stage"/>
+                    <t t-if="event.type == 'cup'" t-call="an_ClubMgnt.club_register_annual"/>
+                    <!--                    <t t-if="event.type == 'tournament'" t-call="an_ClubMgnt.club_register_annual"/>-->
+                </div>
+            </section>
+
+        </t>
+    </template>
+    <template id="club_events_page" name="Club Event Page">
+        <t t-call="website.layout">
+            <t t-set="pageName" t-value="'club_events_page'"/>
+
+            <section class="pageContent">
+                <div class="container">
+
+                    <t t-foreach="events" t-as="event">
+                        <div class="club_event_header_container">
+                            <div class="club_event_header_container_title" t-field="event.title"/>
+
+                            <div class="club_event_header_container_description" t-field="event.description"/>
+
+
+                        </div>
+                    </t>
+                </div>
+            </section>
+
+
+        </t>
+    </template>
+    <template id="club_login_page" name="Club Login/Register Page" inherit_id="web.login">
+        <xpath expr="//t[@t-call='web.login_layout']" position="replace">
+
+            <t t-call="web.login_layout">
+                <div class="login_page_container">
+                    <div class="login_page_header">
+                        <h1>Bienvenu</h1>
+                    </div>
+                    <div class="login_page_content">
+                        <div class="login_page_content_left">
+                            <h2>
+                                Nouveau chez nous ?
+                            </h2>
+                            <p>
+                                <ul>
+                                    <li>Gérer vos différents membres</li>
+                                    <li>Accéder a nos programmes</li>
+                                    <li>Consulter vos historiques d'achats</li>
+                                    <li>Commander en ligne</li>
+                                    <li>Paiement en ligne sécurisé</li>
+                                </ul>
+                                <a class="btn btn-primary" href="/web/signup">Créer un compte</a>
+                            </p>
+                        </div>
+                        <div class="login_page_content_right">
+                            <h2>
+                                Déjà inscrit ? Connectez-vous
+                            </h2>
+                            <div class="login_page_form">
+
+                                <form class="oe_login_form" role="form" t-attf-action="/web/login" method="post"
+                                      onsubmit="this.action = '/web/login' + location.hash">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                                    <div class="mb-3" t-if="databases and len(databases) &gt; 1">
+                                        <label for="db" class="col-form-label">Database</label>
+                                        <div t-attf-class="input-group {{'input-group-sm' if form_small else ''}}">
+                                            <input type="text" name="db" t-att-value="request.db" id="db"
+                                                   t-attf-class="form-control #{'form-control-sm' if form_small else ''}"
+                                                   required="required" readonly="readonly"/>
+                                            <a role="button" href="/web/database/selector" class="btn btn-secondary">
+                                                Select
+                                                <i class="fa fa-database" role="img" aria-label="Database"
+                                                   title="Database"/>
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3 field-login">
+                                        <label for="login" class="form-label">Email</label>
+                                        <input type="text" placeholder="Email" name="login" t-att-value="login"
+                                               id="login"
+                                               t-attf-class="form-control #{'form-control-sm' if form_small else ''}"
+                                               required="required" autocomplete="username" autofocus="autofocus"
+                                               autocapitalize="off"/>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="password" class="form-label">Mot de passe</label>
+                                        <input type="password" placeholder="Password" name="password" id="password"
+                                               t-attf-class="form-control #{'form-control-sm' if form_small else ''}"
+                                               required="required" autocomplete="current-password"
+                                               t-att-autofocus="'autofocus' if login else None" maxlength="4096"/>
+                                    </div>
+
+                                    <p class="alert alert-danger" t-if="error" role="alert">
+                                        <t t-esc="error"/>
+                                    </p>
+                                    <p class="alert alert-success" t-if="message" role="status">
+                                        <t t-esc="message"/>
+                                    </p>
+
+                                    <div t-attf-class="oe_login_buttons login_info">
+                                        <button type="submit" class="btn btn-primary">Connecter</button>
+                                        <a t-if="signup_enabled" class="btn btn-secondary"
+                                           t-attf-href="/web/signup?{{ keep_query() }}">Je n'ai pas de compte
+                                        </a>
+                                        <a t-if="reset_password_enabled" class="btn btn-secondary clear"
+                                           t-attf-href="/web/reset_password?{{ keep_query() }}">Réinitialiser le mot de
+                                            passe
+                                        </a>
+                                        <!--                                        <t t-if="debug">-->
+                                        <!--                                            <button type="submit" name="redirect" value="/web/become"-->
+                                        <!--                                                    class="btn btn-link btn-sm">Log in as superuser-->
+                                        <!--                                            </button>-->
+                                        <!--                                        </t>-->
+                                        <div class="o_login_auth"/>
+                                    </div>
+
+                                    <input type="hidden" name="redirect" t-att-value="redirect"/>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </t>
+        </xpath>
+    </template>
+    <!--    <template id="club_signup_page" name="Club Signup Page" inherit_id="auth_signup.signup">-->
+    <!--        <xpath expr="//t[@t-call='web.login_layout']" position="replace">-->
+
+    <!--            <t t-call="web.login_layout">-->
+    <!--                <div class="login_page_container">-->
+    <!--                    <div class="login_page_header">-->
+    <!--                        <h1>Bienvenu</h1>-->
+    <!--                    </div>-->
+    <!--                    <div class="login_page_content">-->
+    <!--                        <div class="login_page_content_left">-->
+    <!--                            <h2>-->
+    <!--                                Déjà chez nous ?-->
+    <!--                            </h2>-->
+    <!--                            <p>-->
+    <!--                                <ul>-->
+    <!--                                    <li>Gérer vos différents membres</li>-->
+    <!--                                    <li>Accéder a nos programmes</li>-->
+    <!--                                    <li>Consulter vos historiques d'achats</li>-->
+    <!--                                    <li>Commander en ligne</li>-->
+    <!--                                    <li>Paiement en ligne sécurisé</li>-->
+    <!--                                </ul>-->
+    <!--                                <a class="btn btn-primary" href="/web/login">Connecter-vous</a>-->
+    <!--                            </p>-->
+    <!--                        </div>-->
+    <!--                        <div class="login_page_content_right">-->
+    <!--                            <h2>-->
+    <!--                                Bienvenu chez nous !-->
+    <!--                            </h2>-->
+    <!--                            <div class="login_page_form">-->
+    <!--                                <form class="oe_login_form" role="form" method="post" t-if="not message">-->
+    <!--                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>-->
+
+    <!--                                    <t t-call="auth_signup.fields">-->
+    <!--                                        <t t-set="only_passwords" t-value="bool(token and not invalid_token)"/>-->
+    <!--                                    </t>-->
+
+    <!--                                    <p class="alert alert-danger" t-if="error" role="alert">-->
+    <!--                                        <t t-esc="error"/>-->
+    <!--                                    </p>-->
+    <!--                                    <input type="hidden" name="redirect" t-att-value="redirect"/>-->
+    <!--                                    <input type="hidden" name="token" t-att-value="token"/>-->
+    <!--                                    <div class="text-center oe_login_buttons d-grid pt-3">-->
+    <!--                                        <button type="submit" class="btn btn-primary">Sign up</button>-->
+    <!--                                        <a t-attf-href="/web/login?{{ keep_query() }}" class="btn btn-link btn-sm"-->
+    <!--                                           role="button">Already have an account?-->
+    <!--                                        </a>-->
+    <!--                                        <div class="o_login_auth"/>-->
+    <!--                                    </div>-->
+    <!--                                </form>-->
+    <!--                            </div>-->
+    <!--                        </div>-->
+    <!--                    </div>-->
+    <!--                </div>-->
+
+    <!--            </t>-->
+    <!--        </xpath>-->
+    <!--    </template>-->
+    <template id="club_signup_fields" name="Auth Signup/ResetPasswaord form fields BlackEagles"
+              inherit_id="auth_signup.fields">
+        <xpath expr="//div[hasclass('field-password')]" position="before">
+            <div class="mb-3 field-street">
+                <label for="street">Rue</label>
+                <input type="text" name="street" t-att-value="street" id="street" class="form-control form-control-sm"
+                       required="required" t-att-readonly="'readonly' if only_passwords else None"
+                       t-att-autofocus="'autofocus' if login and not only_passwords else None"/>
+            </div>
+            <div class="mb-3 field-city">
+                <label for="city">Ville</label>
+                <input type="text" name="city" t-att-value="city" id="city" class="form-control form-control-sm"
+                       required="required" t-att-readonly="'readonly' if only_passwords else None"
+                       t-att-autofocus="'autofocus' if login and not only_passwords else None"/>
+            </div>
+            <div class="mb-3 field-zip">
+                <label for="zip">Code Postal</label>
+                <input type="text" name="zip" t-att-value="zip" id="zip" class="form-control form-control-sm"
+                       required="required" t-att-readonly="'readonly' if only_passwords else None"
+                       t-att-autofocus="'autofocus' if login and not only_passwords else None"/>
+            </div>
+            <div class="mb-3 field-country_id">
+                <label for="country_id">Pays</label>
+
+                <select name="country_id" t-attf-class="form-select form-control form-control-sm"
+                        t-att-disabled="None if partner_can_edit_vat else '1'">
+                    <option value="">Country...</option>
+                    <t t-foreach="website.get_countries() or []" t-as="country">
+                        <option t-att-value="country.id"
+                                t-att-selected="country.id == 20">
+                            <t t-esc="country.name"/>
+                        </option>
+                    </t>
+                </select>
+            </div>
+        </xpath>
+    </template>
+
+</odoo>
+

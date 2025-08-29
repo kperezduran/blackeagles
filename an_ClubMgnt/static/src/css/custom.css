@@ -1,0 +1,298 @@
+.club_event_banner {
+    position: relative;
+    min-height: 380px;
+    padding: 3rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.club_event_banner img {
+    position: absolute;
+    width: 100%;
+    filter: brightness(0.5);
+}
+
+.club_event_banner .club_event_banner_container {
+    max-width: 1320px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+    z-index: 2;
+    position: relative;
+    margin: auto;
+    text-align: center;
+    color: white;
+}
+
+.header_register_btn.btn.btn-primary {
+    font-size: 1.5rem;
+    margin-top: 1rem;
+}
+
+.form_container {
+    width: 93.75vw;
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    max-width: 1400px;
+}
+
+
+#sticky-button {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+.event_first_step {
+    font-size: 1.10rem;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.event_first_step > h2 {
+    margin: 1rem 0;
+    width: 100%;
+}
+
+.event_first_step > div {
+    margin: 1rem 0;
+    width: 50%;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding-right: 1rem;
+}
+
+.event_first_step > div {
+    margin: 1rem 0;
+    width: 50%;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding-right: 1rem;
+}
+
+.club_register_input_contact > div,
+.club_register_input_address > div,
+.club_register_input_info_plus > div,
+.club_register_input_player > div {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.club_register_input_address > label {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .club_register_input_address > label {
+        display: block;
+    }
+
+    .club_register_input_address > .subtitle_address {
+        display: none;
+    }
+}
+
+.portal_member_name {
+    display: flex;
+    justify-content: space-between;
+}
+
+.form-group.portal_input_checkbox > input {
+    width: 30px;
+    height: 30px;
+    justify-content: center;
+    align-items: center;
+    margin: auto 0;
+}
+
+.form-group.portal_input_checkbox > label {
+    width: calc(100% - 30px)
+
+}
+
+.form-group.portal_input_checkbox {
+    flex-direction: row;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1.5rem;
+}
+
+.form-group.portal_input_checkbox > input[type="checkbox"] {
+    appearance: auto; /* Cela supprime le style par défaut du navigateur */
+    /* Ajout de styles personnalisés */
+}
+
+.portal_member_action {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.portal_member_action > button.modifiy_member {
+    margin: auto 0 !important;
+}
+
+.portal_member_address {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.portal_member_address > .form-control.street {
+    width: 85%;
+}
+
+.portal_member_address > .form-control.street_number {
+    width: 10%;
+}
+
+.portal_member_address > .form-control.street2 {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+.portal_member_address > .form-control.zipcode {
+    width: 15%;
+    margin-top: 0.5rem;
+}
+
+.portal_member_address > .form-control.city {
+    width: 40%;
+    margin-top: 0.5rem;
+}
+
+.portal_member_address > .form-control.pays {
+    width: 40%;
+    margin-top: 0.5rem;
+}
+
+.club_event_page .form-group label {
+    font-weight: bolder;
+}
+
+.select_register_member.hidden {
+    display: none;
+}
+
+.preregister_container {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    justify-content: flex-start;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    max-width: 500px;
+}
+
+.preregister_container > div {
+    margin: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+.preregister_container > div > label {
+    font-weight: bolder;
+}
+
+.register_form_row.hidden {
+    display: none;
+}
+
+.portal_member_action > .btn.hidden {
+    display: none;
+}
+
+.btn.js_second_step {
+    margin-left: auto;
+}
+
+.calendar_category.hidden {
+    display: none;
+
+}
+
+.login_page_container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    max-width: 1400px;
+    margin: auto;
+    padding: 2rem 5rem;
+}
+
+.login_page_content {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    margin: auto;
+}
+
+.login_page_content_left, .login_page_content_right {
+    display: flex;
+    flex-direction: column;
+    width: calc(50% - 0px);
+    align-items: flex-start;
+    justify-content: space-between;
+    height: 300px;
+}
+
+.login_page_form {
+    width: 100%;
+}
+
+.login_page_form .oe_login_form {
+    margin: 1rem;
+    width: 100%;
+    max-width: 650px;
+}
+
+.login_page_form .oe_login_form .btn {
+    width: fit-content;
+}
+
+.btn_more_action {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+.login_page_form .oe_login_form .btn.btn-primary {
+    width: 150px;
+}
+
+.oe_login_buttons.login_info {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+}

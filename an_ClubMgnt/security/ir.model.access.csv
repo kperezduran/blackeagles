@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+"club_member_public","club_member_public","model_club_member",,1,1,1,1
+"club_club_public","club_club_public","model_club_club",,1,1,1,1
+"club_team_public","club_team_public","model_club_team",,1,1,1,1
+"club_training_event_public","club_training_event_public","model_club_training_event",,1,1,1,1
+"club_training_room_public","club_training_room_public","model_club_training_room",,1,1,1,1
+"club_team_event_public","club_team_event_public","model_club_team_event",,1,1,1,1
+"team_programmation_wizard_public","team_programmation_wizard_public","model_team_programmation_wizard",,1,1,1,1
+"club_event_public","club_event_public","model_club_event",,1,1,1,1
+"club_event_category_calendar_public","club_event_category_calendar_public","model_club_event_category_calendar",,1,1,1,1
+"club_event_category_public","club_event_category_public","model_club_event_category",,1,1,1,1
+"club_event_prices_public","club_event_prices_public","model_club_event_prices",,1,1,1,1

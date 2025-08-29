@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-name="an_ClubMgnt.dynamic_form_register_price">
+        <div class="form-group col-xl-12 register_form_prices">
+            <div class="label_total">Total:</div>
+            <div>
+                <span class="register_value">
+                    <t t-out="price"/>
+                </span>
+                €
+            </div>
+        </div>
+    </t>
+    <t t-name="an_ClubMgnt.dynamic_form_register">
+        <div>
+
+            <div t-if="is_subscribed == 'true'" class="already_subscribed_msg">Le membre <span><t t-esc="member_name"/> <t t-esc="member_surname"/></span>
+                est déjà inscrit
+            </div>
+            <div t-att-class="row_class">
+                <input type="hidden" name="member_id" t-attf-data-value="{{id}}"/>
+                <input type="hidden" id="event_id" name="event_id" t-attf-value="{{event_id}}"/>
+                <div t-attf-class="form-group col-xl-6">
+                    <label class="col-form-label">Nom et prénom</label>
+                    <div class="portal_member_name">
+                        <input type="text" name="member_name" class="form-control"
+                               t-attf-value="{{member_name}}" required="1"
+                               placeholder="Nom"/>
+                        <input type="text" name="member_surname"
+                               class="form-control" required="1"
+                               t-attf-value="{{member_surname}}"
+                               placeholder="Prénom"/>
+                    </div>
+                </div>
+                <div t-attf-class="form-group col-xl-6">
+                    <label class="col-form-label" for="email">Email</label>
+                    <input type="email" name="email" class="form-control" required="1"
+                           t-attf-value="{{email}}"/>
+                </div>
+                <div t-attf-class="form-group col-xl-6">
+                    <label class="col-form-label" for="mobile">Mobile</label>
+                    <input type="phone" name="mobile" class="form-control" required="1"
+                           t-attf-value="{{mobile}}"/>
+                </div>
+                <!--            <div t-attf-class="form-group col-xl-6">-->
+                <!--                <label class="col-form-label" for="phone">Téléphone</label>-->
+                <!--                <input type="phone" name="phone" class="form-control"-->
+                <!--                       t-attf-value="{{phone}}"/>-->
+                <!--            </div>-->
+                <div t-attf-class="form-group col-xl-6">
+                    <label class="col-form-label" for="birthday">Date de naissance
+                    </label>
+                    <input type="date" name="birthday" class="form-control" required="1"
+                           t-attf-value="{{birthday}}"/>
+                </div>
+                <!--            <div t-attf-class="form-group col-xl-6">-->
+                <!--                <label class="col-form-label" for="birthplace">Lieu de-->
+                <!--                    naissance-->
+                <!--                </label>-->
+                <!--                <input type="text" name="birthplace" class="form-control"-->
+                <!--                       t-attf-value="{{birthplace"/>-->
+                <!--            </div>-->
+                <!--            <div t-attf-class="form-group col-xl-6">-->
+                <!--                <label class="col-form-label">Adresse</label>-->
+                <!--                <div class="portal_member_address">-->
+                <!--                    <input type="text" name="street" class="form-control street"-->
+                <!--                           t-attf-value="{{street}}"/>-->
+                <!--                    <input type="text" name="street_number"-->
+                <!--                           class="form-control street_number"-->
+                <!--                           t-attf-value="{{street_number}}"/>-->
+                <!--                    <input type="text" name="street2"-->
+                <!--                           class="form-control street2"-->
+                <!--                           t-attf-value="{{street2}}"-->
+                <!--                           placeholder="Boite 3ème étage face avant"/>-->
+                <!--                    <input type="text" name="zipcode"-->
+                <!--                           class="form-control zipcode"-->
+                <!--                           t-attf-value="{{zipcode}}"/>-->
+                <!--                    <input type="text" name="city" class="form-control city"-->
+                <!--                           t-attf-value="{{city}}"/>-->
+                <!--                    <input type="text" name="pays" class="form-control pays"-->
+                <!--                           t-attf-value="{{pays}}"/>-->
+                <!--                </div>-->
+                <!--            </div>-->
+
+                <div t-attf-class="form-group col-xl-6">
+                    <label class="col-form-label" for="national_register">N°
+                        Registre National
+                    </label>
+                    <input type="text" name="national_register" class="form-control" required="1"
+                           t-attf-value="{{national_register}}"/>
+                </div>
+                <!--            <div t-attf-class="form-group col-xl-6">-->
+                <!--                <label class="col-form-label" for="type_mutuel">Type de-->
+                <!--                    mutuelle-->
+                <!--                </label>-->
+                <!--                <input type="text" name="type_mutuel" class="form-control"-->
+                <!--                       t-attf-value="{{type_mutuel}}"/>-->
+                <!--            </div>-->
+                <!--            <div t-attf-class="form-group col-xl-6">-->
+                <!--                <label class="col-form-label" for="license">License</label>-->
+                <!--                <input type="text" name="license" class="form-control"-->
+                <!--                       t-attf-value="{{license}}"/>-->
+                <!--            </div>-->
+                <!--            <div t-attf-class="form-group col-xl-6">-->
+                <!--                <label class="col-form-label" for="assurance">Assurance</label>-->
+                <!--                <input type="text" name="assurance" class="form-control"-->
+                <!--                       t-attf-value="{{assurance}}"/>-->
+                <!--            </div>-->
+                <!--            <div t-attf-class="form-group col-xl-6">-->
+                <!--                <label class="col-form-label" for="position_player">Position du-->
+                <!--                    joueur-->
+                <!--                </label>-->
+                <!--                <select type="text" name="position_player" class="form-control">-->
+                <!--                    <option value="gardien"-->
+                <!--                            t-attf-selected="{{position_player == 'gardien'}}">-->
+                <!--                        Gardien-->
+                <!--                    </option>-->
+                <!--                    <option value="milieu"-->
+                <!--                            t-attf-selected="{{position_player == 'milieu'}}">-->
+                <!--                        Milieu-->
+                <!--                    </option>-->
+                <!--                    <option value="attaquant"-->
+                <!--                            t-attf-selected="{{position_player == 'attaquant'}}">-->
+                <!--                        Attaquant-->
+                <!--                    </option>-->
+                <!--                    <option value="defenseur"-->
+                <!--                            t-attf-selected="{{position_player == 'defenseur'}}">-->
+                <!--                        Défenseur-->
+                <!--                    </option>-->
+                <!--                </select>-->
+                <!--            </div>-->
+                <div t-attf-class="form-group col-xl-6">
+                    <label class="col-form-label" for="actual_club">Club Actuel</label>
+                    <input type="text" name="actual_club" class="form-control"
+                           t-attf-value="{{actual_club}}"/>
+                </div>
+                <div t-attf-class="form-group col-xl-6">
+                    <label class="col-form-label" for="position_player">Position du joueur</label>
+                    <select id="position_player" name="position_player" class="form-control" required="1">
+                        <option value="">-- Choississez une position --</option>
+                        <t t-foreach="['gardien', 'milieu', 'attaquant', 'defenseur']" t-as="position"
+                           t-key="position">
+                            <option t-if="position == position_player" t-att-value="position"
+                                    selected="1">
+                                <t t-esc="position"/>
+                            </option>
+                            <option t-else="position == position_player" t-att-value="position">
+                                <t t-esc="position"/>
+                            </option>
+                        </t>
+                    </select>
+                </div>
+                <div t-attf-class="form-group col-xl-6">
+                    <label class="col-form-label" for="allergies">Allergies</label>
+                    <input type="text" name="allergies" class="form-control"
+                           t-attf-value="{{allergies}}"/>
+                </div>
+                <div t-attf-class="form-group col-xl-6"/>
+                <div t-attf-class="form-group col-xl-6 portal_input_checkbox">
+                    <label class="col-form-label" for="gdpr">J'accepte les conditions
+                        GDPR
+                    </label>
+                    <input type="checkbox" name="gdpr" class="form-control" required="1"
+                           t-attf-checked="{{gdpr}}"/>
+                </div>
+                <div t-attf-class="form-group col-xl-6 portal_input_checkbox">
+                    <label class="col-form-label" for="image_rights">Je consents mon
+                        droit à l'image
+                    </label>
+                    <input type="checkbox" name="image_rights" class="form-control" required="1"
+                           t-attf-checked="{{image_rights}}"/>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

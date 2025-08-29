@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Template and notification section -->
+    <data>
+
+        <record id="email_template_membre_convocation" model="mail.template">
+            <field name="name">Convocation membre</field>
+            <field name="model_id" ref="an_ClubMgnt.model_club_team_event"/>
+            <field name="subject">Convocation pour ${object.name} du ${object.date}</field>
+            <field name="email_from">kperez@itperformance.be</field>
+            <field name="email_to">${object.mail_convo}</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+        Bonjour,
+        <br/><br/>
+        Vous êtes convoqué(e) pour le ${object.name} à la date du ${object.date}
+        <br/><br/>
+        Merci de confirmer votre présence ou non.
+        <br/><br/>
+        Le Club.
+        <br/>
+    </p>
+</div>
+</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <record id="email_template_membre_reminder" model="mail.template">
+                    <field name="name">Convocation membre</field>
+                    <field name="model_id" ref="an_ClubMgnt.model_club_team_event"/>
+                    <field name="subject">Rappel pour ${object.name} du ${object.date}</field>
+                    <field name="email_from">kperez@itperformance.be</field>
+                    <field name="email_to">${object.mail_reminder}</field>
+                    <field name="body_html" type="html">
+        <div style="margin: 0px; padding: 0px;">
+            <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                Bonjour,
+                <br/><br/>
+                Vous êtes convoqué(e) pour le ${object.name} à la date du ${object.date}
+                <br/><br/>
+                Merci de confirmer votre présence ou non.
+                <br/><br/>
+                Le Club.
+                <br/>
+            </p>
+        </div>
+                    </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+    </data>
+</odoo>

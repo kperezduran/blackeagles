@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+      <record id="team_programmation_wizard_form" model="ir.ui.view">
+        <field name="name">Programmation Équipe</field>
+        <field name="model">team.programmation.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="event_type"/>
+                        <field name="team_id" options="{'no_create_edit': True,'no_create': True}"/>
+
+                        <field name="street"/>
+                        <field name="street_number"/>
+                        <field name="city"/>
+                        <field name="zipcode"/>
+                        <field name="pays" invisible="1"/>
+                        <field name="location_type"/>
+                        <field name="location_rdv"/>
+                        <field name="location_hours" widget="float_time"/>
+                        <field name="convo_automatic"/>
+                        <field name="member_ids" widget="many2many_tags" domain="[('team_ids','in', (team_id))]" attrs="{'invisible': [('team_id', '=', False)]}" options="{'no_create_edit': True,'no_create': True}"/>
+                        <field name="recurrence"/>
+                        <field name="monday" attrs="{'invisible': [('recurrence', '=', 'unique')]}"/>
+                        <field name="thursday" attrs="{'invisible': [('recurrence', '=', 'unique')]}"/>
+                        <field name="wednesday" attrs="{'invisible': [('recurrence', '=', 'unique')]}"/>
+                        <field name="tuesday" attrs="{'invisible': [('recurrence', '=', 'unique')]}"/>
+                        <field name="friday" attrs="{'invisible': [('recurrence', '=', 'unique')]}"/>
+                        <field name="saturday" attrs="{'invisible': [('recurrence', '=', 'unique')]}"/>
+                        <field name="sunday" attrs="{'invisible': [('recurrence', '=', 'unique')]}"/>
+                        <field name="date" attrs="{'invisible': [('recurrence', '=', 'recurrence')]}"/>
+                        <field name="date_from" attrs="{'invisible': [('recurrence', '=', 'unique')]}"/>
+                        <field name="date_to" attrs="{'invisible': [('recurrence', '=', 'unique')]}"/>
+                        <field name="hours_date"/>
+                        <field name="time_from" widget="float_time" attrs="{'invisible': [('hours_date', '=', False)]}"/>
+                        <field name="time_to" widget="float_time" attrs="{'invisible': [('hours_date', '=', False)]}"/>
+                    </group>
+                    <group>
+                        <field name="adversary" attrs="{'invisible': [('event_type', 'not in', ('eat', 'championship', 'cup', 'friendly', 'tournament', 'other'))]}" options="{'no_create_edit': True,'no_create': True}"/>
+                        <field name="division" attrs="{'invisible': [('event_type', 'not in', ('eat', 'championship', 'cup', 'friendly', 'tournament', 'other'))]}"/>
+                        <field name="nr_day" attrs="{'invisible': [('event_type', 'not in', ('eat', 'championship', 'cup', 'friendly', 'tournament', 'other'))]}"/>
+                        <field name="nr_turn" attrs="{'invisible': [('event_type', 'not in', ('cup'))]}"/>
+                        <field name="nr_meet" attrs="{'invisible': [('event_type', 'not in', ('eat', 'championship', 'friendly', 'tournament', 'other'))]}"/>
+                        <field name="informations_extra" attrs="{'invisible': [('event_type', 'not in', ('eat', 'championship', 'cup', 'friendly', 'tournament', 'other'))]}"/>
+                    </group>
+
+                    <footer>
+                         <button string="Save" name="make_programmation" type="object" class="btn-primary"/>
+                        <button string="Close" class="btn-default" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+      </record>
+
+    </data>
+</odoo>

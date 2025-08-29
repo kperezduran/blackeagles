@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- QWeb Reports -->
+        <record id="fdm_report" model="ir.actions.report">
+            <field name="name">Feuille de match</field>
+            <field name="model">club.team_event</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">an_ClubMgnt.report_feuille_match</field>
+            <field name="report_file">an_ClubMgnt.report_feuille_match</field>
+            <field name="print_report_name">'Feuille de match'</field>
+            <field name="attachment">'fdm.pdf'</field>
+            <field name="binding_model_id" ref="model_club_team_event"/>
+            <field name="binding_type">report</field>
+            <field name="groups_id" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+    </data>
+</odoo>

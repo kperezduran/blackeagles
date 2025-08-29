@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="report_feuille_match">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="web.internal_layout">
+                        <div class="page">
+                            <div class="border border-top-0 border-right-0 border-left-0 border-info">
+                                <div class="row">
+                                    <div class="col-12">
+                                        <h4 class="text-right w-100">
+                                            <strong>
+                                                <span>Feuille de match</span>
+                                            </strong>
+                                        </h4>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pt-2 pb-2">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <h5>
+                                            <strong>
+                                                <span>Date de la rencontre: </span>
+                                                <span t-field="o.date"/>
+                                            </strong>
+                                        </h5>
+                                    </div>
+                                    <div class="col-6">
+                                        <h5>
+                                            <strong>
+                                                <span>FDM:</span>
+                                            </strong>
+                                        </h5>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <h5>
+                                            <strong>
+                                                <span>Equipe domicile: </span>
+                                                <span t-field="o.team_id"/>
+                                            </strong>
+                                        </h5>
+                                    </div>
+                                    <div class="col-6">
+                                        <h5>
+                                            <strong>
+                                                <span>Equipe visiteuse: </span>
+                                                <span t-field="o.adversary"/>
+                                            </strong>
+                                        </h5>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <table class="table table-lg m-0 table-borderless border border-right-0 border-left-0 border-info">
+                                <tbody>
+                                    <tr>
+                                        <td class="pt-2 pb-2 pl-0 pr-0">
+                                            <table class="table m-0">
+                                                <tr>
+                                                    <td class="p-0 w-25">
+                                                        <strong>Nom du jouer</strong>
+                                                    </td>
+                                                    <td class="p-0 w-25">
+                                                        <strong>Prénom</strong>
+                                                    </td>
+                                                    <td class="p-0 w-25">
+                                                        <strong>Date de naissance</strong>
+                                                    </td>
+                                                    <td class="p-0 w-25">
+                                                        <strong>N° de license</strong>
+                                                    </td>
+                                                </tr>
+                                                <t t-foreach="o.member_present_ids" t-as="member">
+                                                    <tr>
+                                                        <td class="p-0 w-25">
+                                                            <strong><span t-field="member.member_name"/></strong>
+                                                        </td>
+                                                        <td class="p-0 w-25">
+                                                            <strong><span t-field="member.member_surname"/></strong>
+                                                        </td>
+                                                        <td class="p-0 w-25">
+                                                            <strong><span t-field="member.birthday2"/></strong>
+                                                        </td>
+                                                        <td class="p-0 w-25">
+                                                            <strong><span t-field="member.license"/></strong>
+                                                        </td>
+                                                    </tr>
+                                                </t>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>
