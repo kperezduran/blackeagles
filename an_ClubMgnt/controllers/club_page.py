@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import logging
+from pydoc import render_doc
 
 from odoo import fields, http, SUPERUSER_ID, tools, _
 from collections import defaultdict
@@ -48,7 +49,7 @@ class ClubPages(main.Website):
     def ClubEventDoRegister(self, event_id=None, **post):
         Events = request.env['club.event']
         if event_id:
-            event = Events.search([('id', '=', event_id)], order='website_sequence asc')
+            event = Events.search([('id', '=', event_id),('is_published', '=', True)], order='website_sequence asc')
 
             values = {
                 'event': event,
@@ -56,7 +57,7 @@ class ClubPages(main.Website):
             return request.render("an_ClubMgnt.club_register_event_page", values)
 
         else:
-            return False
+            return request.redirect('/')
 
     def create_registration(self, event, member, category_id, calendars):
         Registration = request.env['club.inscription']
@@ -310,11 +311,21 @@ class ClubPages(main.Website):
 
             reload = post.get('reload')
             if reload:
+
+                line = self._create_orderLine(inscription)
+                inscription.sudo().write({
+                    'sale_order_line_id': line.id if line else None
+                })
                 return request.redirect(f'/club_event/{event_id}/register')
             elif event.product_ids:
                 # Redirect to variant selection page instead of product page
                 return request.redirect(f'/club/select_variants/{inscription.id}/{event.product_ids[0].id}')
             else:
+
+                line = self._create_orderLine(inscription)
+                inscription.sudo().write({
+                    'sale_order_line_id': line.id if line else None
+                })
                 return request.redirect('/shop/cart')
         else:
             raise UserError("une erreur s'est produite. veuillez contact le gestionnaire")
@@ -430,12 +441,15 @@ class ClubPages(main.Website):
                     })
                 # Create order line for the inscription
                 # self._create_orderLine(inscription)
-                
-                return request.redirect('/shop/cart')
+                if post.get('redo_register') == 'true':
+                    return request.redirect(f'/club_event/{inscription.event_id.id}/register')
+                else:
+                    return request.redirect('/shop/cart')
         
         values = {
             'inscription': inscription,
             'product': product,
+            'redirection': f'/club_event/{inscription.event_id.id}/register'
         }
         return request.render("an_ClubMgnt.club_select_variants", values)
 

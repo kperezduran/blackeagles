@@ -64,6 +64,7 @@ class ClubProgramme(models.Model):
         domain=[("detailed_type", "=", "event")], default=_default_product_id)
     is_anderlecht = fields.Boolean('Facturation Anderlect', default=False)
     mollie_obligatoire = fields.Boolean('Uniquement paiement par Mollie', default=False)
+    not_limited = fields.Boolean('Ne pas limiter les inscriptions', default=False)
 
     event_mail_ids = fields.One2many(
         'club_event.mail', 'event_id', string='Mail Schedule', )
@@ -563,16 +564,26 @@ class ClubEventPrices(models.Model):
     training_days = fields.Integer('Nombres entrainements', default=1)
     training_name = fields.Char("Nom de l'option")
     price = fields.Integer('Prix inscription')
+    is_complete = fields.Boolean('Est complet', compute='_compute_registration_available')
+    limit = fields.Integer('Nbr max participants', default=0)
     event_id = fields.Many2one("club.event", string="Evénement")
     currency_id = fields.Many2one(
         'res.currency', 'Currency', compute='_compute_currency_id')
     event_ids = fields.Many2many(
-        comodel_name="club.inscriptions",  # Back to the main model
-        relation="event_price_rel",  # Same relation table
-        column1="price_id",  # This model's field (reversed)
-        column2="event_id",  # Related model's field (reversed)
-        string="Inscriptions liés"  # Label (optional, can be adjusted)
+        comodel_name="club.inscription",  # Changé de club.inscriptions à club.inscription
+        relation="event_price_rel",
+        column1="price_id",
+        column2="event_id",
+        string="Inscriptions liés"
     )
+
+    def _compute_registration_available(self):
+        for line in self:
+            line.is_complete = False
+            if line.event_ids:
+                confirmed_count = len(line.event_ids.filtered(lambda r: r.state == 'confirm'))
+                line.is_complete = line.limit > 0 and confirmed_count >= line.limit
+
 
     def _compute_currency_id(self):
         main_company = self.env['res.company']._get_main_company()

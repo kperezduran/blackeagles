@@ -481,8 +481,12 @@ class ClubMember(models.Model):
         """ Return the action used to display orders when returning from customer portal. """
         self.ensure_one()
         is_subscribed = False
-        inscriptions = self.env['club.inscription'].search([('member_id', '=', self.id), ('event_id', '=', event_id),('state', '!=', 'cancel')])
-        if inscriptions:
+        inscriptions = self.env['club.inscription'].search([('member_id', '=', self.id),
+                                                            ('event_id', '=', event_id),
+                                                            ('state', 'not in', ('draft','cancel')),
+                                                            ('sale_order_line_id', '!=', None)])
+        event =  self.env['club.event'].browse(event_id)
+        if inscriptions and not event.not_limited:
             is_subscribed = True
         return is_subscribed
 

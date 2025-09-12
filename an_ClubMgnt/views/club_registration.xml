@@ -72,6 +72,7 @@
                                 <field name="mollie_obligatoire"/>
                                 <field name="banner" widget="image" class="float-left oe_avatar"/>
                                 <field name="product_ids" widget="many2many_tags"/>
+                                <field name="not_limited"/>
                             </group>
                         </group>
                         <notebook>
@@ -95,6 +96,7 @@
                                         <field name="sequence" widget="handle"/>
                                         <field name="training_days" invisible="1"/>
                                         <field name="training_name"/>
+                                        <field name="limit"/>
                                         <field name="price"/>
                                     </tree>
                                 </field>

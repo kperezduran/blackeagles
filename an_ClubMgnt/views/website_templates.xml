@@ -135,7 +135,6 @@
                                                     <input type="text" name="allergies" class="form-control"
                                                            t-att-value="allergies or member.allergies"/>
                                                 </div>
-                                                <div t-attf-class="form-group col-xl-6"/>
                                                 <div t-attf-class="form-group col-xl-6 portal_input_checkbox">
                                                     <label class="col-form-label" for="gdpr">J'accepte les
                                                         conditions
@@ -209,7 +208,6 @@
                                                     <label class="col-form-label" for="allergies">Allergies</label>
                                                     <input type="text" name="allergies" class="form-control"/>
                                                 </div>
-                                                <div t-attf-class="form-group col-xl-6"/>
                                                 <div t-attf-class="form-group col-xl-6 portal_input_checkbox">
                                                     <label class="col-form-label" for="gdpr">J'accepte les conditions
                                                         GDPR
@@ -296,10 +294,10 @@
                                             </div>
 
                                             <div class="portal_member_action">
-                                                <div class="btn btn-secondary js_register_reload hidden">
-                                                    Finir et faire une nouvelle inscription
-                                                    <span class="fa fa-plus"/>
-                                                </div>
+<!--                                                <div class="btn btn-secondary js_register_reload hidden">-->
+<!--                                                    Finir et faire une nouvelle inscription-->
+<!--                                                    <span class="fa fa-plus"/>-->
+<!--                                                </div>-->
                                                 <button type="submit"
                                                         class="btn btn-primary float-right mb32 js_register hidden">
                                                     Finir l'inscription
@@ -451,7 +449,6 @@
                                                     <input type="text" name="allergies" class="form-control"
                                                            t-att-value="allergies or member.allergies"/>
                                                 </div>
-                                                <div t-attf-class="form-group col-xl-6"/>
                                                 <div t-attf-class="form-group col-xl-6 portal_input_checkbox">
                                                     <label class="col-form-label" for="gdpr">J'accepte les
                                                         conditions
@@ -520,7 +517,6 @@
                                                     <label class="col-form-label" for="allergies">Allergies</label>
                                                     <input type="text" name="allergies" class="form-control"/>
                                                 </div>
-                                                <div t-attf-class="form-group col-xl-6"/>
                                                 <div t-attf-class="form-group col-xl-6 portal_input_checkbox">
                                                     <label class="col-form-label" for="gdpr">J'accepte les conditions
                                                         GDPR
@@ -565,10 +561,10 @@
                                             </div>
 
                                             <div class="portal_member_action">
-                                                <div t-attf-class="btn btn-secondary js_register_reload{{' is_subscribed' if is_subscribed else ''}}">
-                                                    Finir et faire une nouvelle inscription
-                                                    <span class="fa fa-plus"/>
-                                                </div>
+<!--                                                <div t-attf-class="btn btn-secondary js_register_reload{{' is_subscribed' if is_subscribed else ''}}">-->
+<!--                                                    Finir et faire une nouvelle inscription-->
+<!--                                                    <span class="fa fa-plus"/>-->
+<!--                                                </div>-->
                                                 <button type="submit"
                                                         t-attf-class="btn btn-primary float-right mb32 js_register{{' is_subscribed' if is_subscribed else ''}}">
                                                     Finir l'inscription

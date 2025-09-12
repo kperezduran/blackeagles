@@ -274,7 +274,6 @@
 <!--                                                            </option>-->
 <!--                                                        </select>-->
 <!--                                                    </div>-->
-                                                    <div t-attf-class="form-group col-xl-6"/>
                                                     <div t-attf-class="form-group col-xl-6 portal_input_checkbox">
                                                         <label class="col-form-label" for="gdpr">J'accepte les conditions GDPR
                                                         </label>
